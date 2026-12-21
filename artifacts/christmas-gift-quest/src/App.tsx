@@ -17,7 +17,7 @@ type SaveData = {
   revealed: boolean;
   ended: boolean;
 };
-type Modal = 'welcome' | 'starter' | 'settings' | 'catch' | 'reveal' | 'dialogue' | 'end' | null;
+type Modal = 'welcome' | 'starter' | 'catch' | 'reveal' | 'dialogue' | 'end' | null;
 type CatchStatus = 'ready' | 'caught' | 'fled';
 type Encounter = Omit<typeof POKEMON[number], 'image'> & { image: string };
 
@@ -33,7 +33,7 @@ const samurottArt = asset('game-art/samurott.png');
 const samurottStarterArt = asset('game-art/samurott-starter.png');
 const groundArt = asset('game-art/snow-field.webp');
 const defaultRecipient = 'Inoshca';
-const defaultEndingMessage = 'merry christmas my love, i hope you liked this little game';
+const endingMessage = 'merry christmas my love, i hope you liked this little game';
 const MAX_POKEMON_HP = 100;
 const BASE_LEVEL = 5;
 const EXPERIENCE_PER_LEVEL = 100;
@@ -54,13 +54,8 @@ const freshSave = (): SaveData => ({
   locations: {},
   experience: 0,
 });
-const readSharedValue = (key: string, limit: number) => new URLSearchParams(window.location.search).get(key)?.slice(0, limit) ?? null;
-
 function App() {
   const [save, setSave] = useState<SaveData>(freshSave);
-  const [recipient, setRecipient] = useState(() => readSharedValue('recipient', 48) ?? defaultRecipient);
-  const [message, setMessage] = useState(() => readSharedValue('message', 420) ?? defaultEndingMessage);
-  const [shareUrl, setShareUrl] = useState('');
   const [modal, setModal] = useState<Modal>('welcome');
   const [encounterId, setEncounterId] = useState<PokemonId | null>(null);
   const [catchStatus, setCatchStatus] = useState<CatchStatus>('ready');
@@ -81,7 +76,7 @@ function App() {
   const encounterHp = activeEncounter ? save.hp[activeEncounter.id] ?? MAX_POKEMON_HP : MAX_POKEMON_HP;
   const samurottLevel = BASE_LEVEL + Math.floor(save.experience / EXPERIENCE_PER_LEVEL);
   const levelExperience = save.experience % EXPERIENCE_PER_LEVEL;
-  const specialPerson = recipient.trim() || defaultRecipient;
+  const specialPerson = defaultRecipient;
   const endingUnlocked = caughtCount === POKEMON.length;
 
   useEffect(() => {
@@ -235,7 +230,7 @@ function App() {
         }
       }
       if ((event.key === 'Enter' || event.key === ' ' || event.key === 'e' || event.key === 'E') && !modal) { event.preventDefault(); interact(); }
-      if (event.key === 'Escape' && (modal === 'settings' || modal === 'dialogue')) setModal(modal === 'settings' && !save.started ? 'welcome' : null);
+      if (event.key === 'Escape' && modal === 'dialogue') setModal(null);
     };
     const onKeyUp = (event: KeyboardEvent) => {
       if (!directionCodes.has(event.code)) return;
@@ -330,13 +325,6 @@ function App() {
     setBallPhase('hidden');
   };
 
-  const copyShareLink = async () => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('recipient', recipient); url.searchParams.set('message', message);
-    const next = url.toString(); setShareUrl(next);
-    try { await navigator.clipboard.writeText(next); announce('Share link copied.'); }
-    catch { announce('Your share link is ready below. Select and copy it.'); }
-  };
   const startAdventure = () => { setSave((old) => ({ ...old, started: true })); setModal('starter'); };
   const receiveStarter = () => {
     setSave((old) => ({ ...old, started: true, starterReceived: true }));
@@ -354,7 +342,6 @@ function App() {
     setBallPhase('hidden');
     setHeldDirection(null);
     setDialogue({ title: '', body: '' });
-    setShareUrl('');
     setToast('');
     setModal('welcome');
   };
@@ -408,15 +395,6 @@ function App() {
         <p className="dialog-copy">Meet Inoshca, receive your Pokémon partner, and explore the snowy routes together.</p>
         <div className="welcome-controls"><span><b>W A S D</b> or arrows to walk</span><span><b>ENTER</b> to interact</span></div>
         <button className="primary-btn" onClick={startAdventure}>Meet Inoshca <span>→</span></button>
-        <button className="text-button" onClick={() => setModal('settings')}>Personalize the Christmas message</button>
-      </section></div>}
-      {modal === 'settings' && <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setModal(save.started ? null : 'welcome')}><section className="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-        <div className="dialog-heading"><div><div className="dialog-kicker">MAKE IT PERSONAL</div><h2 id="settings-title">The final surprise</h2></div><button className="dialog-close" onClick={() => setModal(save.started ? null : 'welcome')} aria-label="Close settings">×</button></div>
-        <p className="dialog-copy">Add a name and a note. They will be waiting beneath the big tree after you catch all four Pokémon.</p>
-        <label className="field-label" htmlFor="recipient">Girl’s name</label><input id="recipient" className="field-input" value={recipient} maxLength={48} onChange={(event) => setRecipient(event.target.value)} placeholder="Inoshca" />
-        <label className="field-label" htmlFor="message">Christmas message</label><textarea id="message" className="field-input" value={message} maxLength={420} rows={4} onChange={(event) => setMessage(event.target.value)} placeholder="Write something from the heart..." />
-        <div className="share-box"><p>The name and message travel with your share link.</p><button className="secondary-btn" onClick={() => void copyShareLink()}>Copy share link</button>{shareUrl && <input className="field-input share-url" aria-label="Share link" readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} />}</div>
-        <div className="dialog-actions"><button className="secondary-btn" onClick={() => setModal(save.started ? null : 'welcome')}>Cancel</button><button className="primary-btn" onClick={() => { setModal(save.started ? null : 'welcome'); announce('Your message is tucked safely away.'); }}>Save message</button></div>
       </section></div>}
       {modal === 'dialogue' && <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setModal(null)}><section className="dialog dialogue-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogue-title">
         <div className="dialog-heading"><div><div className="dialog-kicker">A SNOWY HELLO</div><h2 id="dialogue-title">{dialogue.title}</h2></div><button className="dialog-close" onClick={() => setModal(null)} aria-label="Close conversation">×</button></div>
@@ -480,7 +458,7 @@ function App() {
         </div>
       </section></div>}
       {modal === 'reveal' && <div className="overlay"><section className="dialog reveal-dialog" style={{ '--girl-art': `url("${girlArt}")`, '--snow-art': `url("${groundArt}")` } as CSSProperties} role="dialog" aria-modal="true" aria-labelledby="reveal-title">
-        <div className="dialog-kicker">CHRISTMAS SURPRISE</div><div className="reveal-art"><span className="reveal-girl" /></div><h2 id="reveal-title">For {recipient.trim() || defaultRecipient}</h2><p className="dialog-copy">You found and caught every Pokémon. Now, one last Christmas surprise.</p><div className="reveal-message">{message.trim() || defaultEndingMessage}</div><button className="primary-btn" onClick={() => { setSave((old) => ({ ...old, ended: true })); setModal('end'); }}>Continue</button>
+        <div className="dialog-kicker">CHRISTMAS SURPRISE</div><div className="reveal-art"><span className="reveal-girl" /></div><h2 id="reveal-title">For {defaultRecipient}</h2><p className="dialog-copy">You found and caught every Pokémon. Now, one last Christmas surprise.</p><div className="reveal-message">{endingMessage}</div><button className="primary-btn" onClick={() => { setSave((old) => ({ ...old, ended: true })); setModal('end'); }}>Continue</button>
       </section></div>}
       {modal === 'end' && <div className="overlay"><section className="dialog ending-dialog" role="dialog" aria-modal="true" aria-labelledby="ending-title">
         <div className="ending-star" aria-hidden="true">✦</div>
