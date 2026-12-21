@@ -375,3 +375,50 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
 .world-webgl-unavailable-card button{border:1px solid #f0d995;padding:10px 16px;background:#a94743;color:#fff4df;font:700 12px var(--app-font-mono);cursor:pointer}
 .world-webgl-unavailable-card button:hover{background:#c45b53}
 .world-webgl-recovering{pointer-events:none;background:#17242dcc;font:700 13px var(--app-font-mono)}
+
+/* Fill the browser viewport with the playable map. */
+html,body,#root{width:100%;height:100%;overflow:hidden}
+.game-shell{width:100%;height:100dvh;min-height:100dvh;overflow:hidden;padding:0}
+.topbar{width:100%;flex:0 0 70px;min-height:70px;margin:0;padding:0 clamp(12px,3vw,42px)}
+.game-screen{width:100%;min-height:0;flex:1;margin:0;border:0;box-shadow:none}
+.world-viewport{min-height:0}
+.save-note{width:100%;flex:0 0 22px;min-height:22px;margin:0;padding:4px clamp(12px,3vw,42px) 5px}
+
+/* Show Samurott's introduction over the 3D world in a compact battle-dialogue panel. */
+.starter-world-dialog{position:absolute;z-index:10;left:50%;bottom:16px;display:grid;grid-template-columns:130px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:5px 14px;width:min(calc(100% - 32px),600px);max-height:calc(100% - 32px);overflow:auto;padding:12px 16px;border:2px solid #9ac6d0;border-radius:13px;background:#1c2b37ed;color:#f5f5eb;box-shadow:0 6px 0 #111b22b8,0 12px 30px #101a2088;text-align:left;transform:translateX(-50%);animation:starter-panel-in .2s ease-out}
+.starter-world-dialog .starter-label{grid-column:2;grid-row:1;margin:0;color:#b9d5dd;font-size:10px;letter-spacing:.12em}
+.starter-world-dialog .starter-scene{grid-column:1;grid-row:1/5;align-self:center;height:132px;margin:0;border:0;background:radial-gradient(ellipse at 50% 55%,#a9bcc866,transparent 72%);box-shadow:none}
+.starter-world-dialog .starter-scene:after{top:8%;left:12%}
+.starter-world-dialog .starter-samurott{width:clamp(112px,18vw,138px);filter:drop-shadow(0 0 8px #d5dee8) drop-shadow(3px 4px #08121b88)}
+.starter-world-dialog h2{grid-column:2;grid-row:2;margin:0;color:#f5f5eb;font-size:22px;text-shadow:2px 2px #07121d}
+.starter-world-dialog .dialog-copy{grid-column:2;grid-row:3;max-width:none;margin:0;color:#d4e1e2;font-size:12px;line-height:1.35}
+.starter-world-dialog .primary-btn{grid-column:2;grid-row:4;justify-self:start;min-width:210px;min-height:34px;padding:8px 11px;text-align:left}
+.starter-world-dialog .primary-btn span{float:right}
+@keyframes starter-panel-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:700px){
+  .topbar{flex-basis:59px;min-height:59px;padding:0 8px}
+  .game-screen{min-height:0}
+  .world-viewport{min-height:0}
+  .save-note{padding:4px 8px 5px}
+  .starter-world-dialog{bottom:8px;grid-template-columns:84px minmax(0,1fr);gap:4px 9px;width:calc(100% - 16px);padding:8px 10px;border-radius:10px}
+  .starter-world-dialog .starter-label{font-size:9px}
+  .starter-world-dialog .starter-scene{height:102px}
+  .starter-world-dialog .starter-samurott{width:clamp(80px,24vw,105px)}
+  .starter-world-dialog h2{font-size:17px}
+  .starter-world-dialog .dialog-copy{font-size:10px;line-height:1.25}
+  .starter-world-dialog .primary-btn{min-width:0;min-height:31px;padding:7px 9px;font-size:10px}
+}
+@media(max-width:430px){
+  .world-viewport{min-height:0}
+  .starter-world-dialog{grid-template-columns:72px minmax(0,1fr);gap:3px 7px;padding:7px 8px}
+  .starter-world-dialog .starter-scene{height:86px}
+  .starter-world-dialog .starter-samurott{width:76px}
+  .starter-world-dialog h2{font-size:15px}
+  .starter-world-dialog .dialog-copy{font-size:9px}
+}
+@media(max-height:600px){
+  .topbar{flex-basis:52px;min-height:52px}
+  .starter-world-dialog{bottom:6px;max-height:calc(100% - 12px);padding:7px 10px}
+  .starter-world-dialog .starter-scene{height:82px}
+  .starter-world-dialog .dialog-copy{font-size:10px;line-height:1.2}
+}

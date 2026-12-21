@@ -1,1 +1,1 @@
-- [Christmas Quest character roles](christmas-quest-character-roles.md) — Inoshca gives Samurott at the start; keep the Pokémon adventure 3D except when WebGL fails.
+- [Christmas Quest character roles](christmas-quest-character-roles.md) — Inoshca gives Samurott at the start; keep the adventure 3D and show retry guidance instead of a 2D map if WebGL fails.

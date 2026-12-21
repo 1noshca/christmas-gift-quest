@@ -3,7 +3,7 @@ name: Christmas Quest character roles
 description: Persistent story and character-role requirements for the Christmas Quest game.
 ---
 
-Shlawin is the playable character. Inoshca meets him at the beginning and gives him Samurott as his partner. Samurott battles wild Pokémon, lowers their HP, and throws Poké Balls to catch them. Show EXP and levels instead of caught-count progress. The game is about Pokémon, not presents or quests.
+Shlawin is the playable character. The girl's name is spelled exactly Inoshca. She meets him at the beginning and gives him Samurott as his partner. Samurott battles wild Pokémon, lowers their HP, and throws Poké Balls to catch them. Show EXP and levels instead of caught-count progress. The game is about Pokémon, not presents or quests.
 
 Keep the overworld strictly 3D. Do not replace it with a 2D map when WebGL fails; show a concise retry message instead.
 

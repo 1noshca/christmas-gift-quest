@@ -3,7 +3,6 @@ import { MAPS, POKEMON, SEARCH_SPOTS, type PokemonId, type WorldMap } from './ga
 import { GameWorld } from './components/game-world';
 
 type SaveData = {
-  version: 3;
   map: WorldMap;
   position: { x: number; z: number };
   facing: string;
@@ -43,7 +42,7 @@ const EXPERIENCE_PER_CATCH = 35;
 const ATTACK_DAMAGE = 25;
 const encounters: Encounter[] = POKEMON.map((pokemon) => ({ ...pokemon, image: asset(pokemon.image) }));
 const defaultSave: SaveData = {
-  version: 3, map: 'village', position: { x: 0, z: 4 }, facing: 'down', moving: false,
+  map: 'village', position: { x: 0, z: 4 }, facing: 'down', moving: false,
   caught: [], attempts: {}, hp: {}, locations: {}, experience: 0, started: false, starterReceived: false, revealed: false, ended: false,
 };
 const freshSave = (): SaveData => ({
@@ -56,75 +55,13 @@ const freshSave = (): SaveData => ({
   experience: 0,
 });
 const readSharedValue = (key: string, limit: number) => new URLSearchParams(window.location.search).get(key)?.slice(0, limit) ?? null;
-const validMap = (map: unknown): map is WorldMap => map === 'village' || map === 'lake' || map === 'forest';
-const safeCoordinate = (value: unknown, fallback: number) => {
-  const coordinate = Number(value);
-  return Number.isFinite(coordinate) ? Math.max(-13.4, Math.min(13.4, coordinate)) : fallback;
-};
-
-function readSave(): SaveData {
-  try {
-    const parsed = JSON.parse(localStorage.getItem('christmas-quest-save') || 'null') as Record<string, unknown> | null;
-    if (!parsed || typeof parsed !== 'object' || (parsed.version !== 2 && parsed.version !== 3)) return freshSave();
-    const positionRaw = parsed.position && typeof parsed.position === 'object' ? parsed.position as Record<string, unknown> : {};
-    const caught = Array.isArray(parsed.caught)
-      ? [...new Set(parsed.caught.filter((id): id is PokemonId => POKEMON.some((pokemon) => pokemon.id === id)))]
-      : [];
-    const attemptsRaw = parsed.attempts && typeof parsed.attempts === 'object' ? parsed.attempts as Record<string, unknown> : {};
-    const hpRaw = parsed.hp && typeof parsed.hp === 'object' ? parsed.hp as Record<string, unknown> : {};
-    const locationsRaw = parsed.locations && typeof parsed.locations === 'object' ? parsed.locations as Record<string, unknown> : {};
-    const attempts: SaveData['attempts'] = {};
-    const hp: SaveData['hp'] = {};
-    const locations: SaveData['locations'] = {};
-    for (const pokemon of POKEMON) {
-      const count = Number(attemptsRaw[pokemon.id]);
-      if (Number.isFinite(count) && count > 0) attempts[pokemon.id] = Math.min(3, Math.floor(count));
-      const currentHp = Number(hpRaw[pokemon.id]);
-      if (Number.isFinite(currentHp) && currentHp >= 1) hp[pokemon.id] = Math.min(MAX_POKEMON_HP, Math.floor(currentHp));
-      const spot = locationsRaw[pokemon.id];
-      if (spot && typeof spot === 'object') {
-        const coords = spot as Record<string, unknown>;
-        const x = Number(coords.x);
-        const z = Number(coords.z);
-        if (Number.isFinite(x) && Number.isFinite(z)) {
-          locations[pokemon.id] = { x: Math.max(-13.4, Math.min(13.4, x)), z: Math.max(-13.4, Math.min(13.4, z)) };
-        }
-      }
-    }
-    const rawMap = validMap(parsed.map) ? parsed.map : 'village';
-    return {
-      ...defaultSave,
-      map: rawMap,
-      position: { x: safeCoordinate(positionRaw.x, 0), z: safeCoordinate(positionRaw.z, 4) },
-      facing: 'down',
-      moving: false,
-      caught,
-      attempts,
-      hp,
-      locations,
-      experience: Number.isFinite(Number(parsed.experience)) ? Math.max(0, Math.floor(Number(parsed.experience))) : 0,
-      started: Boolean(parsed.started || caught.length),
-      starterReceived: Boolean(parsed.starterReceived),
-      revealed: Boolean(parsed.revealed),
-      ended: Boolean(parsed.ended),
-    };
-  } catch {
-    return freshSave();
-  }
-}
 
 function App() {
-  const [save, setSave] = useState<SaveData>(readSave);
+  const [save, setSave] = useState<SaveData>(freshSave);
   const [recipient, setRecipient] = useState(() => readSharedValue('recipient', 48) ?? defaultRecipient);
   const [message, setMessage] = useState(() => readSharedValue('message', 420) ?? defaultEndingMessage);
   const [shareUrl, setShareUrl] = useState('');
-  const [modal, setModal] = useState<Modal>(() => {
-    const initialSave = readSave();
-    if (initialSave.ended) return 'end';
-    if (initialSave.revealed) return 'reveal';
-    if (!initialSave.started) return 'welcome';
-    return initialSave.starterReceived ? null : 'starter';
-  });
+  const [modal, setModal] = useState<Modal>('welcome');
   const [encounterId, setEncounterId] = useState<PokemonId | null>(null);
   const [catchStatus, setCatchStatus] = useState<CatchStatus>('ready');
   const [catchText, setCatchText] = useState('');
@@ -147,9 +84,9 @@ function App() {
   const specialPerson = recipient.trim() || defaultRecipient;
   const endingUnlocked = caughtCount === POKEMON.length;
 
-  useEffect(() => { localStorage.setItem('christmas-quest-save', JSON.stringify(save)); }, [save]);
-  useEffect(() => { localStorage.setItem('christmas-quest-recipient', recipient); }, [recipient]);
-  useEffect(() => { localStorage.setItem('christmas-quest-message', message); }, [message]);
+  useEffect(() => {
+    try { localStorage.removeItem('christmas-quest-save'); } catch { /* Storage may be unavailable in private browsing. */ }
+  }, []);
   useEffect(() => {
     setVisibleCatchText('');
     if (!catchText) return;
@@ -409,7 +346,6 @@ function App() {
   const playAgain = () => {
     window.clearTimeout(walkingTimer.current);
     window.clearTimeout(throwTimer.current);
-    localStorage.removeItem('christmas-quest-save');
     setSave(freshSave());
     setEncounterId(null);
     setCatchStatus('ready');
@@ -443,6 +379,13 @@ function App() {
           <GameWorld map={save.map} player={{ ...save.position, facing: save.facing, moving: save.moving }} caught={save.caught} locations={save.locations} endingUnlocked={endingUnlocked} />
           <div className="world-vignette" aria-hidden="true" />
           {nearby && !modal && <div className="map-toast">E / ENTER · {nearby.name.toUpperCase()}</div>}
+          {modal === 'starter' && <section className="dialog starter-dialog starter-world-dialog" role="dialog" aria-modal="true" aria-labelledby="starter-title">
+            <div className="dialog-kicker starter-label">YOUR STARTER POKÉMON</div>
+            <div className="starter-scene" aria-hidden="true"><img className="starter-samurott" src={samurottStarterArt} alt="" /></div>
+            <h2 id="starter-title">A partner for Shlawin</h2>
+            <p className="dialog-copy">Inoshca gives Shlawin Samurott to help him on his journey. Samurott can weaken wild Pokémon with Water Pulse, then throw a Poké Ball to catch them.</p>
+            <button className="primary-btn" onClick={receiveStarter}>Set out with Samurott <span>→</span></button>
+          </section>}
         </div>
         <div className="game-footer">
           <div className="objective"><span className="objective-icon" aria-hidden="true">◉</span><div><small>SAMUROTT · LV. {samurottLevel} · EXP {levelExperience}/{EXPERIENCE_PER_LEVEL}</small><strong>{objective}</strong></div></div>
@@ -456,7 +399,7 @@ function App() {
           <button className="interact-button" onClick={interact}><span className="keycap">A</span>{nearby ? nearby.kind.startsWith('exit-') ? `Enter ${nearby.name}` : nearby.kind.startsWith('search-') ? 'Search brush' : `Meet ${nearby.name}` : 'Search'}</button>
         </div>
       </section>
-      <footer className="save-note"><span>PROGRESS SAVES ON THIS DEVICE</span></footer>
+      <footer className="save-note"><span>PROGRESS RESETS WHEN YOU REFRESH</span></footer>
       {toast && <div className="toast-message" role="status">{toast}</div>}
       {modal === 'welcome' && <div className="overlay"><section className="dialog welcome-dialog" style={{ '--boy-art': `url("${boyArt}")` } as CSSProperties} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
         <div className="welcome-art" style={{ backgroundImage: `url("${groundArt}")` }} aria-hidden="true"><span className="welcome-hero" /></div>
@@ -466,13 +409,6 @@ function App() {
         <div className="welcome-controls"><span><b>W A S D</b> or arrows to walk</span><span><b>ENTER</b> to interact</span></div>
         <button className="primary-btn" onClick={startAdventure}>Meet Inoshca <span>→</span></button>
         <button className="text-button" onClick={() => setModal('settings')}>Personalize the Christmas message</button>
-      </section></div>}
-      {modal === 'starter' && <div className="overlay"><section className="dialog starter-dialog" role="dialog" aria-modal="true" aria-labelledby="starter-title">
-        <div className="dialog-kicker starter-label">YOUR STARTER POKÉMON</div>
-        <div className="starter-scene" aria-hidden="true"><img className="starter-samurott" src={samurottStarterArt} alt="" /></div>
-        <h2 id="starter-title">A partner for Shlawin</h2>
-        <p className="dialog-copy">Inoshca gives Shlawin Samurott to help him on his journey. Samurott can weaken wild Pokémon with Water Pulse, then throw a Poké Ball to catch them.</p>
-        <button className="primary-btn" onClick={receiveStarter}>Set out with Samurott <span>→</span></button>
       </section></div>}
       {modal === 'settings' && <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setModal(save.started ? null : 'welcome')}><section className="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
         <div className="dialog-heading"><div><div className="dialog-kicker">MAKE IT PERSONAL</div><h2 id="settings-title">The final surprise</h2></div><button className="dialog-close" onClick={() => setModal(save.started ? null : 'welcome')} aria-label="Close settings">×</button></div>
