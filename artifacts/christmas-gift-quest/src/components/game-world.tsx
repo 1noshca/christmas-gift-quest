@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { ErrorBoundary, type ErrorFallbackProps } from './error-boundary';
 import { MAPS, POKEMON, SEARCH_SPOTS, type PokemonId, type WorldMap } from '../game-data';
 export type { WorldMap } from '../game-data';
@@ -372,98 +372,62 @@ function LoaderFallback() {
   </mesh>;
 }
 
-const worldPercent = (value: number) => `${Math.max(2, Math.min(98, ((value + 14) / 28) * 100))}%`;
-
-function WorldFallback({ map, player, caught, locations, endingUnlocked, onRetry }: WorldProps & { onRetry: () => void }) {
-  const bushes = SEARCH_SPOTS
-    .filter((spot) => spot.map === map && (!spot.pokemonId || !caught.includes(spot.pokemonId)))
-    .map((spot) => ({
-      ...spot,
-      rustles: Boolean(spot.pokemonId && POKEMON.some((pokemon) => {
-        if (pokemon.id !== spot.pokemonId || pokemon.map !== map || caught.includes(pokemon.id)) return false;
-        const location = locations[pokemon.id] ?? pokemon;
-        return Math.hypot(location.x - spot.x, location.z - spot.z) < 0.1;
-      })),
-    }));
-  const playerStyle: CSSProperties = {
-    left: worldPercent(player.x),
-    top: worldPercent(player.z),
-    backgroundImage: `url("${asset('game-art/boy-sprite-sheet.webp')}")`,
-    backgroundPosition: player.facing === 'up' ? 'left top' : 'left bottom',
-    transform: `translate(-50%, -50%)${player.facing === 'left' ? ' scaleX(-1)' : ''}`,
-  };
-  return <div
-    className={`world-2d-fallback world-2d-fallback-${map}`}
-    role="group"
-    aria-label={`Snowy ${MAPS[map].name} map`}
-    style={{ backgroundImage: `url("${asset('game-art/snow-field.webp')}")` }}
-  >
-    <div className="world-fallback-horizon" />
-    <div className="world-fallback-notice" role="status">
-      <span>3D graphics are unavailable</span>
+function WebGLUnavailable({ onRetry }: { onRetry: () => void }) {
+  return <div className="world-webgl-unavailable" role="alert">
+    <div className="world-webgl-unavailable-card">
+      <strong>3D graphics could not start</strong>
+      <p>This browser or preview blocked WebGL. Enable graphics acceleration, then retry the 3D world.</p>
       <button type="button" onClick={onRetry}>Retry 3D</button>
     </div>
-    {map === 'village' && <div className="world-fallback-tree" style={{ left:'50%', top:worldPercent(-7), transform:'translate(-50%,-50%) scale(1.45)' }} />}
-    {map === 'forest' && <div style={{position:'absolute', left:'75%', top:'25%', transform:'translate(-50%,-50%)', background:'#778a80', borderRadius:'45%', width:'11%',height:'11%',borderTop:'5px solid white'}} />}
-    {MAPS[map].exits.map(exit => <div key={exit.to} title={MAPS[exit.to].name}
-      className="world-fallback-exit" style={{left:worldPercent(exit.x),top:worldPercent(exit.z)}}>
-      {exit.x < 0 ? '←' : '→'}
-    </div>)}
-    {map === 'lake' && <div className="world-fallback-lake" />}
-    {MAPS[map].houses.map((house) => <div
-      className="world-fallback-house"
-      key={house.label}
-      style={{ left: worldPercent(house.x), top: worldPercent(house.z), '--house-color': house.tint } as CSSProperties}
-    ><span>{house.label}</span></div>)}
-    {MAPS[map].trees.map(([x, z], index) => <div
-      className="world-fallback-tree"
-      key={`${x}-${z}-${index}`}
-      style={{ left: worldPercent(x), top: worldPercent(z) }}
-    />)}
-    {bushes.map((spot) => <div
-      className={`world-fallback-bush${spot.rustles ? ' is-rustling' : ''}`}
-      key={spot.id}
-      style={{ left: worldPercent(spot.x), top: worldPercent(spot.z) }}
-    />)}
-    {endingUnlocked && map === 'village' && <div
-      className="world-fallback-girl"
-      style={{
-        left: worldPercent(-2),
-        top: worldPercent(-5.2),
-        backgroundImage: `url("${asset('game-art/girl-sprite-sheet.webp')}")`,
-      }}
-    />}
-    <div className={`world-fallback-player${player.moving ? ' is-walking' : ''}`} style={playerStyle} />
   </div>;
 }
 
 export function GameWorld(props: WorldProps) {
   const [lost, setLost] = useState(false);
-  const fallback = (onRetry: () => void) => <WorldFallback {...props} onRetry={onRetry} />;
+  const [recovering, setRecovering] = useState(false);
+  const recoveryTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(recoveryTimer.current), []);
+  const fallback = (onRetry: () => void) => <WebGLUnavailable onRetry={onRetry} />;
   const Fallback: ComponentType<ErrorFallbackProps> = ({ resetError }) => fallback(() => {
     setLost(false);
+    setRecovering(false);
     resetError();
   });
   if (lost) return fallback(() => setLost(false));
   return <ErrorBoundary FallbackComponent={Fallback}>
-    <Canvas
-      onCreated={({gl}) => {
-        gl.domElement.addEventListener('webglcontextlost', (event) => {
-          event.preventDefault();
-          setLost(true);
-        }, { once: true });
-        if (gl.getContext().isContextLost()) setLost(true);
-      }}
-      className="world-canvas"
-      camera={{ fov: 35, near: 0.1, far: 90, position: [0, 18, 20] }}
-      shadows="basic"
-      dpr={[1, 1.5]}
-      gl={{ antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false, preserveDrawingBuffer: false }}
-      aria-label={`Snowy ${props.map} map with Shlawin, the playable character`}
-    >
-      <Suspense fallback={<LoaderFallback />}>
-        <Scene {...props} />
-      </Suspense>
-    </Canvas>
+    <>
+      <Canvas
+        onCreated={({gl}) => {
+          const startRecovery = (event: Event) => {
+            event.preventDefault();
+            setRecovering(true);
+            window.clearTimeout(recoveryTimer.current);
+            recoveryTimer.current = window.setTimeout(() => {
+              setRecovering(false);
+              setLost(true);
+            }, 1800);
+          };
+          const finishRecovery = () => {
+            window.clearTimeout(recoveryTimer.current);
+            setRecovering(false);
+            setLost(false);
+          };
+          gl.domElement.addEventListener('webglcontextlost', startRecovery);
+          gl.domElement.addEventListener('webglcontextrestored', finishRecovery);
+          if (gl.getContext().isContextLost()) startRecovery(new Event('webglcontextlost', { cancelable: true }));
+        }}
+        className="world-canvas"
+        camera={{ fov: 35, near: 0.1, far: 90, position: [0, 18, 20] }}
+        shadows="basic"
+        dpr={[1, 1.5]}
+        gl={{ antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false, preserveDrawingBuffer: false }}
+        aria-label={`Snowy ${props.map} map with Shlawin, the playable character`}
+      >
+        <Suspense fallback={<LoaderFallback />}>
+          <Scene {...props} />
+        </Suspense>
+      </Canvas>
+      {recovering && <div className="world-webgl-recovering" role="status">Restoring 3D graphics…</div>}
+    </>
   </ErrorBoundary>;
 }

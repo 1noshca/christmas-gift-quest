@@ -368,27 +368,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
 @keyframes samurott-throw{0%{transform:scale(1.2) translate(0,0) rotate(0)}28%{transform:scale(1.2) translate(-5px,0) rotate(-5deg)}60%{transform:scale(1.2) translate(9px,-6px) rotate(8deg)}100%{transform:scale(1.2) translate(7px,0) rotate(4deg)}}
 .catch-dialog{padding:10px;margin-left:0;margin-right:0;border-radius:20px}
 
-/* Keep exploration playable when the browser cannot create a WebGL context. */
-.world-2d-fallback{position:absolute;z-index:0;inset:0;overflow:hidden;isolation:isolate;background-color:#d9e9ed;background-position:center;background-size:cover;image-rendering:pixelated}
-.world-2d-fallback:before{position:absolute;z-index:0;inset:0;content:"";pointer-events:none;background:linear-gradient(180deg,#cce3ed44 0%,#eaf5ef25 50%,#b7d7dc55 100%),radial-gradient(circle at 18% 24%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 73% 61%,#fff9 0 1px,transparent 2px);background-size:auto,93px 79px,137px 113px}
-.world-2d-fallback-forest{background-color:#cbded6}
-.world-2d-fallback-lake{background-color:#d4e8ef}
-.world-fallback-horizon{position:absolute;z-index:0;top:0;right:0;left:0;height:20%;background:linear-gradient(180deg,#afcbd8a6,transparent)}
-.world-fallback-notice{position:absolute;z-index:6;top:9px;right:10px;display:flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid #edf1dd;background:#314c4be8;color:#fff1c5;font:8px var(--app-font-mono);box-shadow:2px 2px #253d3988}
-.world-fallback-notice button{border:1px solid #f0d995;padding:4px 6px;background:#a94743;color:#fff4df;font:700 8px var(--app-font-mono);cursor:pointer}
-.world-fallback-exit{position:absolute;z-index:4;transform:translate(-50%,-50%);border:2px solid #ffdc83;border-radius:50%;background:#314c4b;color:#fff1c5;font:bold 18px/24px monospace;width:28px;text-align:center}
-.world-fallback-lake{position:absolute;z-index:1;left:39%;top:50%;width:28%;height:20%;border:8px solid #9bcbd8;border-radius:50%;background:radial-gradient(ellipse,#c2e6ec 0 58%,#81b7c8 60% 67%,#e7f3ed 70%);transform:translate(-50%,-50%);box-shadow:0 5px 0 #6c9eae}
-.world-fallback-house{position:absolute;z-index:1;width:clamp(46px,8%,105px);height:clamp(34px,6%,72px);border:3px solid #f5f2df;background:var(--house-color,#b96e55);box-shadow:0 6px 0 #7e6658;transform:translate(-50%,-50%)}
-.world-fallback-house:before{position:absolute;right:-8%;bottom:70%;left:-8%;height:42%;content:"";background:#72584f;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.world-fallback-house:after{position:absolute;right:13%;bottom:0;width:22%;height:52%;content:"";background:#5d5147}
-.world-fallback-house span{position:absolute;z-index:1;top:8%;left:50%;padding:1px 3px;background:#f7f1d9;color:#536960;font:700 6px var(--app-font-mono);transform:translateX(-50%)}
-.world-fallback-tree{position:absolute;z-index:2;width:clamp(30px,5.5%,70px);height:clamp(48px,10%,112px);background:linear-gradient(100deg,#174f43 0 34%,#2f795b 50%,#174f43 75%);clip-path:polygon(50% 0,77% 32%,65% 32%,94% 62%,73% 62%,100% 100%,0 100%,27% 62%,6% 62%,35% 32%,23% 32%);filter:drop-shadow(2px 3px #31594d88);transform:translate(-50%,-50%)}
-.world-fallback-tree:before{position:absolute;inset:0;content:"";background:linear-gradient(105deg,transparent 0 30%,#f0f4e9 31% 38%,transparent 39% 56%,#f0f4e9 57% 64%,transparent 65%)}
-.world-fallback-bush{position:absolute;z-index:3;width:clamp(22px,4%,48px);height:clamp(15px,3%,28px);border:2px solid #f4f4e9;border-bottom:0;border-radius:60% 60% 35% 35%;background:linear-gradient(145deg,#448763,#215b48 70%);box-shadow:0 4px 0 #658f7a;transform:translate(-50%,-50%)}
-.world-fallback-bush.is-rustling{animation:fallback-rustle .45s ease-in-out infinite alternate}
-.world-fallback-player,.world-fallback-girl{position:absolute;z-index:5;width:clamp(27px,4.2%,52px);height:clamp(37px,6.2%,72px);background-size:200% 200%;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 3px #294c4977);transition:left .13s linear,top .13s linear}
-.world-fallback-player.is-walking{animation:fallback-step .18s ease-in-out infinite alternate}
-.world-fallback-girl{z-index:4;transform:translate(-50%,-50%)}
-@keyframes fallback-step{to{margin-top:-3px}}
-@keyframes fallback-rustle{to{translate:2px 0}}
-@media(prefers-reduced-motion:reduce){.world-fallback-player.is-walking,.world-fallback-bush.is-rustling{animation:none}}
+.world-webgl-unavailable,.world-webgl-recovering{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:20px;background:#17242d;color:#f2f4e8}
+.world-webgl-unavailable-card{width:min(100%,440px);padding:24px;border:2px solid #94c5cf;background:#21323d;text-align:center;box-shadow:0 8px 0 #101a20}
+.world-webgl-unavailable-card strong{font:700 18px var(--app-font-pixel);letter-spacing:.03em}
+.world-webgl-unavailable-card p{margin:14px 0 20px;color:#d2e2df;font:12px/1.6 var(--app-font-mono)}
+.world-webgl-unavailable-card button{border:1px solid #f0d995;padding:10px 16px;background:#a94743;color:#fff4df;font:700 12px var(--app-font-mono);cursor:pointer}
+.world-webgl-unavailable-card button:hover{background:#c45b53}
+.world-webgl-recovering{pointer-events:none;background:#17242dcc;font:700 13px var(--app-font-mono)}

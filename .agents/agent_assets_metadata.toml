@@ -28,3 +28,17 @@ mtime_ms = 1797812020342
 storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:3f454ce3-b1c0-4584-b404-3a466b9f7846/2dce17a7-db44-4ac5-a779-7c34c2443b68/050eeda4-dd5b-4845-be5a-68800219999a"
 storage_version_token = "1797812100183967"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "hrSBSJjBPF6GjnQIToJ7z"
+uri = "file://generated-artifacts/christmas-gift-quest-project.zip"
+type = "unspecified"
+title = "Christmas Gift Quest project ZIP"
+description = "Complete tracked project source and assets, including the 3D world, battle art, configuration, and supporting workspace packages. Build caches and secrets are excluded."
+logical_id = "8bbf5e58-69cc-47f1-a91d-6a2a212cd9b5"
+content_hash = "sha256:5765f79cc2225f07bdb9f06827434e7b25512ddd39bdfc7a4fde99253072cd3a"
+size = 2005506
+mtime_ms = 1797859570398
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:3f454ce3-b1c0-4584-b404-3a466b9f7846/8bbf5e58-69cc-47f1-a91d-6a2a212cd9b5/6254c636-01b7-4961-b602-63abdb464009"
+storage_version_token = "1797859581389775"
+content_type = "application/octet-stream"
