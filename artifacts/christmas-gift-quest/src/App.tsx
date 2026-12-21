@@ -373,17 +373,17 @@ function App() {
             <p className="dialog-copy">Inoshca gives Shalwin Samurott to help him on his journey. Samurott can weaken wild Pokémon with Water Pulse, then throw a Poké Ball to catch them.</p>
             <button className="primary-btn" onClick={receiveStarter}>Set out with Samurott <span>→</span></button>
           </section>}
-        </div>
-        <div className="game-footer">
-          <div className="objective"><span className="objective-icon" aria-hidden="true">◉</span><div><small>SAMUROTT · LV. {samurottLevel} · EXP {levelExperience}/{EXPERIENCE_PER_LEVEL}</small><strong>{objective}</strong></div></div>
-          <div className="control-hint"><span className="key-cluster" aria-hidden="true"><i>W</i><i>A</i><i>S</i><i>D</i></span><span>Move</span><span className="keycap">ENTER</span><span>Interact</span></div>
-          <div className="touch-controls" aria-label="Touch movement controls">
-            <button className="pad-up" onPointerDown={setHeld('up')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move up">▲</button>
-            <button className="pad-left" onPointerDown={setHeld('left')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move left">◀</button>
-            <button className="pad-down" onPointerDown={setHeld('down')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move down">▼</button>
-            <button className="pad-right" onPointerDown={setHeld('right')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move right">▶</button>
-          </div>
-          <button className="interact-button" onClick={interact}><span className="keycap">A</span>{nearby ? nearby.kind.startsWith('exit-') ? `Enter ${nearby.name}` : nearby.kind.startsWith('search-') ? 'Search brush' : `Meet ${nearby.name}` : 'Search'}</button>
+          {!modal && <div className="game-footer" role="group" aria-label="Samurott status and game controls">
+            <div className="objective"><span className="objective-icon" aria-hidden="true">◉</span><div><small>SAMUROTT · LV. {samurottLevel} · EXP {levelExperience}/{EXPERIENCE_PER_LEVEL}</small><strong>{objective}</strong></div></div>
+            <div className="control-hint"><span className="key-cluster" aria-hidden="true"><i>W</i><i>A</i><i>S</i><i>D</i></span><span>Move</span><span className="keycap">ENTER</span><span>Interact</span></div>
+            <div className="touch-controls" aria-label="Touch movement controls">
+              <button className="pad-up" onPointerDown={setHeld('up')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move up">▲</button>
+              <button className="pad-left" onPointerDown={setHeld('left')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move left">◀</button>
+              <button className="pad-down" onPointerDown={setHeld('down')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move down">▼</button>
+              <button className="pad-right" onPointerDown={setHeld('right')} onPointerUp={setHeld(null)} onPointerCancel={setHeld(null)} onPointerLeave={() => setHeldDirection(null)} aria-label="Move right">▶</button>
+            </div>
+            <button className="interact-button" onClick={interact}><span className="keycap">A</span>{nearby ? nearby.kind.startsWith('exit-') ? `Enter ${nearby.name}` : nearby.kind.startsWith('search-') ? 'Search brush' : `Meet ${nearby.name}` : 'Search'}</button>
+          </div>}
         </div>
       </section>
       <footer className="save-note"><span>PROGRESS RESETS WHEN YOU REFRESH</span></footer>
