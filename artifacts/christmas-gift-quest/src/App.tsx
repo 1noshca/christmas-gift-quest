@@ -329,7 +329,7 @@ function App() {
   const receiveStarter = () => {
     setSave((old) => ({ ...old, started: true, starterReceived: true }));
     setModal(null);
-    announce('Samurott joined Shlawin. Let the adventure begin!');
+    announce('Samurott joined Shalwin. Let the adventure begin!');
   };
   const playAgain = () => {
     window.clearTimeout(walkingTimer.current);
@@ -369,8 +369,8 @@ function App() {
           {modal === 'starter' && <section className="dialog starter-dialog starter-world-dialog" role="dialog" aria-modal="true" aria-labelledby="starter-title">
             <div className="dialog-kicker starter-label">YOUR STARTER POKÉMON</div>
             <div className="starter-scene" aria-hidden="true"><img className="starter-samurott" src={samurottStarterArt} alt="" /></div>
-            <h2 id="starter-title">A partner for Shlawin</h2>
-            <p className="dialog-copy">Inoshca gives Shlawin Samurott to help him on his journey. Samurott can weaken wild Pokémon with Water Pulse, then throw a Poké Ball to catch them.</p>
+            <h2 id="starter-title">A partner for Shalwin</h2>
+            <p className="dialog-copy">Inoshca gives Shalwin Samurott to help him on his journey. Samurott can weaken wild Pokémon with Water Pulse, then throw a Poké Ball to catch them.</p>
             <button className="primary-btn" onClick={receiveStarter}>Set out with Samurott <span>→</span></button>
           </section>}
         </div>

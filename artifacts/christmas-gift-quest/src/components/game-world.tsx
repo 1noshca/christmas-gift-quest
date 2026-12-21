@@ -421,7 +421,7 @@ export function GameWorld(props: WorldProps) {
         shadows="basic"
         dpr={[1, 1.5]}
         gl={{ antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false, preserveDrawingBuffer: false }}
-        aria-label={`Snowy ${props.map} map with Shlawin, the playable character`}
+        aria-label={`Snowy ${props.map} map with Shalwin, the playable character`}
       >
         <Suspense fallback={<LoaderFallback />}>
           <Scene {...props} />

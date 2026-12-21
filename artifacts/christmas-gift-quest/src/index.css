@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
 @keyframes creature-captured{to{opacity:.08;transform:scale(.08)}}
 @media(max-width:700px){.pokeball{--throw-distance:42vw}.catch-actions{flex-wrap:wrap}.catch-actions button{min-width:calc(50% - 5px)}}
 
-/* Keep Shlawin's original world sprite; add the supplied frames only for a throw. */
+/* Keep Shalwin's original world sprite; add the supplied frames only for a throw. */
 .battle-hero{width:58px;height:72px}
 .battle-boy.trainer-throwing{background-image:var(--thrower-art);background-size:400% 100%;animation:trainer-throw .72s steps(4,end) forwards}
 .pokeball{border:0;border-radius:0;background:none;box-shadow:none}
