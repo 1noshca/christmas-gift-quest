@@ -14,3 +14,17 @@ mtime_ms = 1797630651002
 storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:3f454ce3-b1c0-4584-b404-3a466b9f7846/e7bf8ac8-a32e-479b-9c86-fd373ef5f918/7490877f-ae51-4afd-a7b7-abfa64598643"
 storage_version_token = "1797630661408689"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "LWbXQtG8DW1QWY7QeGmCh"
+uri = "file://generated-artifacts/christmas-gift-quest-source.zip"
+type = "unspecified"
+title = "Christmas Gift Quest source ZIP"
+description = "Complete Replit workspace source, ready to download. Includes the 209 tracked project files and excludes installed dependencies."
+logical_id = "2dce17a7-db44-4ac5-a779-7c34c2443b68"
+content_hash = "sha256:fa1f3da9c042ed56628040a8ea3eb1a5a5554c92dc71191b9c664729be420718"
+size = 705791
+mtime_ms = 1797812020342
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:3f454ce3-b1c0-4584-b404-3a466b9f7846/2dce17a7-db44-4ac5-a779-7c34c2443b68/050eeda4-dd5b-4845-be5a-68800219999a"
+storage_version_token = "1797812100183967"
+content_type = "application/octet-stream"

@@ -163,3 +163,232 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
 @keyframes ball-wobble-sprite{to{background-position:100% 0}}
 @keyframes ball-capture-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @media(max-width:430px){.battle-hero{width:52px;height:64px}}
+
+/* Present catching as its own dark-framed, classic Pokémon-style scene. */
+.capture-overlay{padding:clamp(10px,3vw,30px);background:#181c20;backdrop-filter:none}
+.catch-dialog{width:min(100%,900px);background:#292e32;color:#ecefe9;border-color:#596267;box-shadow:7px 7px 0 #080a0bcc,0 22px 70px #0009}
+.catch-dialog .dialog-heading h2{color:#f1f1e9;text-shadow:2px 2px #141719}
+.catch-dialog .dialog-kicker{color:#b3c0be}
+.catch-dialog .dialog-close{border-color:#596267;color:#e3e8e2}
+.catch-dialog .dialog-close:hover{background:#3b4246}
+.catch-scene{width:100%;max-width:900px;height:auto;min-height:210px;max-height:calc(100dvh - 300px);aspect-ratio:16/9;border-color:#171b1d;background:linear-gradient(to bottom,#55a8d9 0%,#a8d9e9 36%,#f8bd76 55%,#b5c85c 70%,#4c9b3e 100%);box-shadow:inset 0 0 0 3px #d9e8b6}
+.catch-scene:before{inset:0;background:linear-gradient(to bottom,#55a8d9 0%,#a8d9e9 36%,#f8bd76 55%,#b5c85c 70%,#a9c85d 82%,#a9c85d 100%)}
+.catch-scene:after{display:block;z-index:0;left:-10%;bottom:-10%;width:120%;height:43%;background:radial-gradient(ellipse at 50% 7%,#5bab42 0 45%,transparent 46%),#39933b;border-radius:50% 50% 0 0;box-shadow:none}
+.catch-scene .arena-platform{border-color:#28512d;box-shadow:0 6px 0 #183c24,inset 0 4px #a5cf66}
+.catch-scene .arena-platform:before{border-color:#72954b}
+.catch-scene .enemy-platform{top:48%;right:9%;width:23%;height:10%;background:#286c32;border-width:5px;border-color:#427e37;box-shadow:0 8px 0 #28552b}
+.catch-scene .hero-platform{bottom:18%;left:10%;width:57%;height:17%;border-width:6px;border-color:#559b43;background:#398b35;box-shadow:none}
+.catch-scene .hero-platform:before{border-color:#72954b}
+.catch-scene .battle-creature{top:25%;right:15%;left:auto;width:clamp(100px,12vw,150px);height:clamp(90px,14vw,140px);background:transparent}
+.catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){top:20%;right:12%;left:auto;width:clamp(140px,18vw,220px);height:clamp(120px,19vw,190px)}
+.catch-scene .battle-hero{bottom:18%;left:17%;width:58px;height:72px}
+.encounter-health{position:absolute;z-index:4;top:8%;right:5%;width:min(36%,310px);padding:9px 12px;border:4px solid #383838;border-radius:12px 3px;background:#f4f0df;color:#333;box-shadow:4px 5px #0003}
+.encounter-health-heading,.encounter-health-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.encounter-health-heading{font:700 clamp(13px,2vw,20px)/1.2 var(--app-font-sans)}
+.encounter-health-heading span{font-size:clamp(10px,1.3vw,14px);font-weight:500;white-space:nowrap}
+.encounter-health-meta{margin:5px 0 3px;color:#6e7a60;font:700 10px/1.1 var(--app-font-mono)}
+.encounter-health-meta span:last-child{font-size:8px;text-align:right}
+.catch-dialog .encounter-health .hp-track{height:11px;border:2px solid #303537;border-radius:8px;background:#555;box-shadow:none}
+.catch-dialog .encounter-health .hp-bar{border-radius:6px}
+.catch-scene .battle-log{border-top:4px solid #141719;background:linear-gradient(180deg,#3a4044f5,#24292cf7);box-shadow:inset 0 3px #707b7f;color:#f1f1e9;text-shadow:2px 2px #111}
+.catch-dialog .secondary-btn{border-color:#667074;color:#e1e7e1}
+.catch-dialog .secondary-btn:hover:not(:disabled){background:#3b4246}
+@media(max-width:430px){.catch-scene{min-height:195px}.catch-scene .battle-hero{width:52px;height:64px}.encounter-health{top:6%;right:4%;width:43%;padding:7px 8px}.encounter-health-heading{font-size:13px}.encounter-health-meta{font-size:9px}.encounter-health-meta span:last-child{font-size:7px}}
+
+/* Snowy, four-by-three encounter framing based on the supplied battle screen. */
+.catch-dialog{width:min(100%,960px);padding:12px;background:#292e32}
+.catch-scene{aspect-ratio:4/3;height:auto;min-height:0;max-height:none;margin:0 auto;border:4px solid #202c34;background-color:#d9edf7;background-image:linear-gradient(180deg,#b5ddf1 0%,#eef9ff 34%,transparent 58%),var(--snow-field-art);background-position:center,center 58%;background-size:100% 100%,cover;background-repeat:no-repeat;box-shadow:inset 0 0 0 3px #e9f6fa}
+.catch-scene:before{z-index:1;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff9 0 1px,transparent 1.5px),linear-gradient(180deg,transparent 0 48%,#e9f5fa88 72%,transparent 100%);background-position:14px 18px,57px 9px,center;background-size:81px 73px,113px 91px,100% 100%;animation:encounter-snow 12s linear infinite}
+.catch-scene:after{z-index:0;left:-6%;bottom:15%;width:112%;height:26%;background:radial-gradient(ellipse at 50% 100%,#c4e3f2 0 46%,#effaff 47% 63%,transparent 64%);border-radius:50%;box-shadow:none}
+.catch-scene .enemy-platform{top:44%;right:8%;width:30%;height:13%;border:5px solid #6e9eb5;background:radial-gradient(ellipse at 50% 20%,#f9fdff 0 48%,#c8e6f3 50% 100%);box-shadow:0 8px 0 #769aad,inset 0 4px #fff}
+.catch-scene .enemy-platform:before{inset:5px;border-color:#a9d5e8}
+.catch-scene .hero-platform{bottom:20%;left:8%;width:48%;height:15%;border:5px solid #7099a8;background:radial-gradient(ellipse at 50% 20%,#fff 0 48%,#c1e1ee 50% 100%);box-shadow:0 7px 0 #7294a2,inset 0 4px #fff}
+.catch-scene .hero-platform:before{inset:5px;border-color:#9dc9dc}
+.catch-scene .battle-creature{z-index:2;top:15%;right:16%;left:auto;width:clamp(100px,15vw,178px);height:clamp(90px,16vw,170px);filter:drop-shadow(3px 5px #3b566266)}
+.catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){top:12%;right:12%;left:auto;width:clamp(140px,21vw,245px);height:clamp(125px,22vw,225px)}
+.catch-scene .battle-hero{z-index:3;bottom:20%;left:16%;width:58px;height:72px}
+.encounter-health{top:7%;right:auto;left:5%;width:min(39%,340px);padding:10px 13px;border:4px solid #344653;border-radius:8px 3px;background:#f4f8f5;color:#26333a;box-shadow:4px 5px #27394470}
+.encounter-health-heading{font:700 clamp(14px,2vw,22px)/1.2 var(--app-font-mono)}
+.encounter-health-heading span{color:#536673;font:700 clamp(9px,1.1vw,12px)/1 var(--app-font-mono)}
+.encounter-health-meta{color:#465b66;font-size:clamp(8px,1vw,10px)}
+.encounter-health-meta span:last-child{font-size:clamp(6px,.8vw,8px)}
+.catch-dialog .encounter-health .hp-track{height:12px;border:2px solid #344653;border-radius:2px;background:#667780}
+.catch-dialog .encounter-health .hp-bar{border-radius:0}
+.trainer-status{position:absolute;z-index:4;right:5%;bottom:20%;width:min(34%,300px);padding:9px 12px;border:4px solid #344653;border-radius:8px 3px;background:#f4f8f5;color:#26333a;box-shadow:4px 5px #27394470}
+.trainer-status-heading,.trainer-status-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trainer-status-heading strong{font:700 clamp(14px,2vw,21px)/1.2 var(--app-font-mono)}
+.trainer-status-heading span,.trainer-status-meta{color:#465b66;font:700 clamp(8px,1vw,10px)/1.2 var(--app-font-mono)}
+.trainer-status-meta{margin-top:6px}
+.trainer-status-track{height:9px;margin-top:4px;border:2px solid #344653;background:#d7e4e8}
+.trainer-status-track span{display:block;height:100%;background:#77b56a;transition:width .25s}
+.catch-scene .battle-log{z-index:5;height:18%;min-height:72px;padding:12px 18px;border-top:4px solid #1d2c35;background:linear-gradient(180deg,#243c4bed,#172932f7);box-shadow:inset 0 3px #66879a;color:#f2f8fa}
+.catch-close{position:absolute;z-index:7;top:8px;right:8px;width:28px;height:28px;border-color:#647c89;background:#263945dd;color:#fff}
+.catch-close:hover{background:#3b5665}
+.catch-actions{margin-top:12px}
+@keyframes encounter-snow{to{background-position:14px 91px,57px 100px,center}}
+@media(max-width:520px){
+  .catch-dialog{padding:8px}
+  .catch-scene{min-height:0}
+  .catch-scene .enemy-platform{right:6%;width:32%;height:12%}
+  .catch-scene .hero-platform{left:5%;width:49%;height:14%}
+  .catch-scene .battle-hero{left:13%;width:48px;height:60px}
+  .catch-scene .battle-creature{right:12%;width:clamp(82px,24vw,120px);height:clamp(76px,23vw,112px)}
+  .catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){right:8%;width:clamp(112px,32vw,155px);height:clamp(105px,30vw,145px)}
+  .encounter-health{top:5%;left:4%;width:43%;padding:6px 7px;border-width:3px}
+  .encounter-health-heading{font-size:clamp(10px,3vw,14px)}
+  .encounter-health-heading span{font-size:7px}
+  .encounter-health-meta{font-size:7px}
+  .encounter-health-meta span:last-child{font-size:5px}
+  .catch-dialog .encounter-health .hp-track{height:8px}
+  .trainer-status{right:4%;bottom:19%;width:38%;padding:6px 7px;border-width:3px}
+  .trainer-status-heading strong{font-size:clamp(10px,3vw,14px)}
+  .trainer-status-heading span,.trainer-status-meta{font-size:6px}
+  .trainer-status-track{height:7px}
+  .catch-scene .battle-log{height:20%;min-height:56px;padding:8px 10px;font-size:clamp(12px,4vw,16px)}
+}
+
+/* Use the uploaded arena artwork and pixel HUD panels as the encounter stage. */
+.catch-dialog{width:min(100%,1040px);padding:12px}
+.catch-scene{aspect-ratio:16/9;height:auto;min-height:0;border:0;background-color:#c3e4f5;background-image:var(--battle-arena-art),linear-gradient(180deg,#a2d5f2,#dff4ff);background-position:center;background-size:100% 100%,100% 100%;background-repeat:no-repeat;box-shadow:0 0 0 3px #283c4a}
+.catch-scene:before{z-index:1;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff9 0 1px,transparent 1.5px);background-position:14px 18px,57px 9px;background-size:91px 79px,137px 113px;animation:encounter-snow 12s linear infinite}
+.catch-scene:after{display:none}
+.catch-scene .battle-creature{z-index:2;top:34%;right:16%;left:auto;width:clamp(85px,16%,150px);height:27%;background:transparent;filter:drop-shadow(3px 5px #3b566266)}
+.catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){top:21%;right:12%;left:auto;width:clamp(120px,24%,220px);height:40%}
+.catch-scene .battle-hero{z-index:3;bottom:18%;left:24%;width:58px;height:72px}
+.encounter-health{top:6%;right:auto;left:4%;width:min(39%,360px);height:auto;aspect-ratio:683/126;padding:0;border:0;border-radius:0;background:var(--hud-wild-art) center/100% 100% no-repeat;box-shadow:none;color:#f5fbff}
+.encounter-health-heading{position:absolute;top:8%;left:18%;right:8%;font:700 clamp(13px,2vw,22px)/1.1 var(--app-font-mono);text-shadow:2px 2px #101a27}
+.encounter-health-heading span{font:700 clamp(8px,1vw,12px)/1 var(--app-font-mono);color:#e8f5ff}
+.encounter-health-meta{display:none}
+.catch-dialog .encounter-health .hp-track{position:absolute;top:51%;left:31.5%;width:52%;height:16%;margin:0;overflow:hidden;border:0;border-radius:0;background:#2c3c4b;box-shadow:none}
+.catch-dialog .encounter-health .hp-bar{height:100%;border-radius:0}
+.trainer-status{right:4%;bottom:19%;width:min(34%,320px);height:auto;aspect-ratio:572/126;padding:0;border:0;border-radius:0;background-color:#1c2938;background-image:var(--hud-trainer-art);background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none;color:#fff}
+.trainer-status:before{content:'';position:absolute;z-index:0;top:32%;right:7%;bottom:18%;left:7%;background:#1c2938}
+.trainer-status-heading,.trainer-status-meta,.trainer-status-track{position:absolute;z-index:1}
+.trainer-status-heading{top:8%;left:20%;right:8%;color:#f3f7ff;text-shadow:2px 2px #111926}
+.trainer-status-heading strong{font:700 clamp(13px,1.8vw,20px)/1.1 var(--app-font-mono)}
+.trainer-status-heading span{font:700 clamp(7px,.9vw,10px)/1 var(--app-font-mono);color:#9ab6d1}
+.trainer-status-meta{top:51%;right:9%;left:11%;margin:0;color:#aee6ff;font:700 clamp(7px,.9vw,10px)/1.1 var(--app-font-mono)}
+.trainer-status-track{top:74%;right:10%;left:20%;height:9%;border:1px solid #b4d7ed;background:#26364a}
+.trainer-status-track span{background:#7fc86d}
+.catch-scene .battle-log{height:17%;min-height:76px;padding:14px 7%;border:0;background:var(--hud-dialogue-art) center/100% 100% no-repeat;box-shadow:none;color:#f2f8ff;font:700 clamp(15px,2.5vw,23px)/1.2 var(--app-font-mono);text-shadow:2px 2px #07121d;image-rendering:pixelated}
+.catch-close{top:8px;right:8px}
+.catch-actions{margin-top:12px}
+@media(max-width:520px){
+  .catch-dialog{padding:8px}
+  .catch-scene{min-height:0}
+  .catch-scene .battle-creature{top:24%;right:9%;width:clamp(82px,25%,120px);height:38%}
+  .catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){top:17%;right:5%;width:clamp(112px,35%,155px);height:48%}
+  .catch-scene .battle-hero{left:21%;bottom:18%;width:48px;height:60px}
+  .encounter-health{top:5%;left:3%;width:48%;height:48px;aspect-ratio:auto}
+  .encounter-health-heading{top:7%;font-size:clamp(11px,3vw,14px)}
+  .encounter-health-heading span{font-size:7px}
+  .catch-dialog .encounter-health .hp-track{top:52%;height:16%}
+  .trainer-status{right:3%;bottom:19%;width:45%;height:50px;aspect-ratio:auto}
+  .trainer-status-heading{top:7%;font-size:12px}
+  .trainer-status-heading strong{font-size:clamp(10px,3vw,14px)}
+  .trainer-status-heading span,.trainer-status-meta{font-size:6px}
+  .trainer-status-meta{top:50%}
+  .trainer-status-track{top:74%}
+  .catch-scene .battle-log{height:20%;min-height:58px;padding:8px 9%;font-size:clamp(12px,4vw,16px)}
+}
+
+/* Samurott is the starter partner, battle lead, and source of the EXP display. */
+.starter-dialog{padding:20px;text-align:center}
+.starter-label{margin-bottom:8px;color:#65717c;font-size:9px;letter-spacing:.18em}
+.starter-scene{position:relative;height:190px;margin:8px -8px 14px;overflow:visible;border:0;background:radial-gradient(ellipse at 50% 50%,#b6c0ca88 0%,#d4dbe344 44%,#e8ecf015 67%,transparent 83%);box-shadow:none}
+.starter-scene:before{display:none}
+.starter-scene:after{position:absolute;z-index:0;top:15%;left:13%;content:"✦";color:#fff;font-size:18px;text-shadow:0 0 7px #fff,0 0 16px #e6f4ff;animation:starter-twinkle 1.8s ease-in-out infinite alternate}
+.starter-samurott{position:absolute;z-index:1;left:50%;bottom:0;width:clamp(155px,40vw,220px);height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 8px #d5dee8) drop-shadow(3px 4px #18233055);transform:translateX(-50%)}
+.starter-dialog h2{margin:0;color:#2b4247;font-size:24px}
+.starter-dialog .dialog-copy{max-width:420px;margin:10px auto 17px}
+.starter-dialog .primary-btn{min-width:235px;text-align:left}
+.starter-dialog .primary-btn span{float:right}
+.catch-scene .battle-hero{display:grid;place-items:end center;width:clamp(118px,18%,165px);height:40%;bottom:20%;left:18%}
+.battle-samurott{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(3px 4px #1b344688);transform-origin:75% 70%}
+.battle-samurott.samurott-attacking{animation:samurott-lunge .42s ease-in-out}
+.battle-samurott.samurott-throwing{animation:samurott-throw .72s ease-in-out forwards}
+.pokeball-throwing{left:29%;bottom:32%}
+.pokeball-throwing{background-image:var(--capture-ball-sheet-art);background-size:800% 100%;animation:ball-throw .72s cubic-bezier(.18,.65,.4,1) forwards,ball-sheet-frame .72s steps(7,end) forwards}
+.trainer-status-heading strong{text-transform:capitalize}
+.trainer-status-meta span:last-child{font-size:clamp(6px,.75vw,9px)}
+.trainer-status-track{overflow:hidden}
+.trainer-status-track span{transition:width .3s ease}
+.catch-actions{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,1.25fr) minmax(70px,.65fr);gap:10px}
+.catch-actions button{min-width:0}
+.attack-btn{display:grid;align-content:center;gap:2px}
+.attack-btn small{font:8px/1.1 var(--app-font-mono);text-transform:none;letter-spacing:0}
+@keyframes samurott-lunge{0%,100%{transform:translateX(0)}45%{transform:translateX(18px) scale(1.06)}}
+@keyframes samurott-throw{0%{transform:translate(0,0) rotate(0)}28%{transform:translate(-5px,0) rotate(-5deg)}60%{transform:translate(9px,-6px) rotate(8deg)}100%{transform:translate(7px,0) rotate(4deg)}}
+@keyframes ball-sheet-frame{to{background-position:100% 0}}
+@media(max-width:520px){
+  .starter-scene{height:126px}
+.starter-samurott{width:clamp(130px,43vw,185px)}
+  .catch-scene .battle-hero{left:14%;bottom:20%;width:clamp(94px,30%,132px);height:40%}
+  .pokeball-throwing{left:26%;bottom:30%}
+  .catch-actions{grid-template-columns:1fr 1fr;gap:7px}
+  .catch-actions .attack-btn small{display:none}
+  .catch-actions .primary-btn{grid-column:span 1}
+  .catch-actions button{font-size:8px;padding:8px 6px}
+}
+@media(max-height:600px){
+  .starter-dialog{padding:16px}
+  .starter-scene{height:104px;margin:5px -5px 8px}
+  .starter-samurott{width:clamp(122px,30vw,165px)}
+  .starter-dialog h2{font-size:20px}
+  .starter-dialog .dialog-copy{margin:6px auto 9px;font-size:11px;line-height:1.4}
+  .starter-dialog .primary-btn{min-height:34px;padding:8px 11px}
+  .capture-overlay{padding:6px}
+  .catch-dialog{width:min(100%,calc((100dvh - 130px)*1.7778));padding:6px}
+  .catch-scene{margin:0}
+  .catch-scene .battle-log{min-height:52px;padding:6px 9%;font-size:clamp(12px,2vw,17px)}
+  .catch-actions{margin-top:5px;gap:6px}
+  .catch-actions button{min-height:32px;padding:6px}
+}
+@keyframes starter-shine{0%,18%{background-position:0 50%}82%,100%{background-position:100% 50%}}
+@keyframes starter-twinkle{from{opacity:.4;transform:scale(.75)}to{opacity:1;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.starter-scene:before,.starter-scene:after{animation:none}}
+
+/* Give both Pokémon equal stage space and align their feet with the arena platforms. */
+.catch-dialog{width:min(100%,1200px)}
+.catch-scene{max-width:none;aspect-ratio:16/9;background-size:cover,100% 100%}
+.catch-scene .battle-creature{top:17%;right:13%;width:clamp(124px,18%,165px);height:35%}
+.catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){top:17%;right:13%;left:auto;width:clamp(124px,18%,165px);height:35%}
+.catch-scene .creature-sprite{object-position:center bottom;transform:scale(1.05);transform-origin:center bottom}
+.catch-scene .battle-hero{bottom:20%;left:18%;width:clamp(124px,18%,165px);height:35%}
+.battle-samurott{object-position:center bottom;transform:scale(1.2);transform-origin:center bottom}
+.catch-scene .battle-creature:before,.catch-scene .battle-hero:before{position:absolute;z-index:0;bottom:1%;left:12%;width:76%;height:12%;content:"";border-radius:50%;background:#263f4d55;filter:blur(2px)}
+.catch-scene .battle-samurott{position:relative;z-index:1}
+@media(max-width:520px){
+  .catch-scene .battle-creature{top:18%;right:8%;width:clamp(100px,29%,140px);height:35%}
+  .catch-scene .battle-creature:has(.zekrom),.catch-scene .battle-creature:has(.reshiram){top:18%;right:8%;width:clamp(100px,29%,140px);height:35%}
+  .catch-scene .battle-hero{left:13%;bottom:20%;width:clamp(100px,29%,140px);height:35%}
+}
+@media(max-height:600px){.catch-dialog{width:min(100%,calc((100dvh - 130px)*1.7778))}}
+@keyframes samurott-lunge{0%,100%{transform:scale(1.2) translateX(0)}45%{transform:scale(1.28) translateX(18px)}}
+@keyframes samurott-throw{0%{transform:scale(1.2) translate(0,0) rotate(0)}28%{transform:scale(1.2) translate(-5px,0) rotate(-5deg)}60%{transform:scale(1.2) translate(9px,-6px) rotate(8deg)}100%{transform:scale(1.2) translate(7px,0) rotate(4deg)}}
+.catch-dialog{padding:10px;margin-left:0;margin-right:0;border-radius:20px}
+
+/* Keep exploration playable when the browser cannot create a WebGL context. */
+.world-2d-fallback{position:absolute;z-index:0;inset:0;overflow:hidden;isolation:isolate;background-color:#d9e9ed;background-position:center;background-size:cover;image-rendering:pixelated}
+.world-2d-fallback:before{position:absolute;z-index:0;inset:0;content:"";pointer-events:none;background:linear-gradient(180deg,#cce3ed44 0%,#eaf5ef25 50%,#b7d7dc55 100%),radial-gradient(circle at 18% 24%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 73% 61%,#fff9 0 1px,transparent 2px);background-size:auto,93px 79px,137px 113px}
+.world-2d-fallback-forest{background-color:#cbded6}
+.world-2d-fallback-lake{background-color:#d4e8ef}
+.world-fallback-horizon{position:absolute;z-index:0;top:0;right:0;left:0;height:20%;background:linear-gradient(180deg,#afcbd8a6,transparent)}
+.world-fallback-notice{position:absolute;z-index:6;top:9px;right:10px;display:flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid #edf1dd;background:#314c4be8;color:#fff1c5;font:8px var(--app-font-mono);box-shadow:2px 2px #253d3988}
+.world-fallback-notice button{border:1px solid #f0d995;padding:4px 6px;background:#a94743;color:#fff4df;font:700 8px var(--app-font-mono);cursor:pointer}
+.world-fallback-exit{position:absolute;z-index:4;transform:translate(-50%,-50%);border:2px solid #ffdc83;border-radius:50%;background:#314c4b;color:#fff1c5;font:bold 18px/24px monospace;width:28px;text-align:center}
+.world-fallback-lake{position:absolute;z-index:1;left:39%;top:50%;width:28%;height:20%;border:8px solid #9bcbd8;border-radius:50%;background:radial-gradient(ellipse,#c2e6ec 0 58%,#81b7c8 60% 67%,#e7f3ed 70%);transform:translate(-50%,-50%);box-shadow:0 5px 0 #6c9eae}
+.world-fallback-house{position:absolute;z-index:1;width:clamp(46px,8%,105px);height:clamp(34px,6%,72px);border:3px solid #f5f2df;background:var(--house-color,#b96e55);box-shadow:0 6px 0 #7e6658;transform:translate(-50%,-50%)}
+.world-fallback-house:before{position:absolute;right:-8%;bottom:70%;left:-8%;height:42%;content:"";background:#72584f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.world-fallback-house:after{position:absolute;right:13%;bottom:0;width:22%;height:52%;content:"";background:#5d5147}
+.world-fallback-house span{position:absolute;z-index:1;top:8%;left:50%;padding:1px 3px;background:#f7f1d9;color:#536960;font:700 6px var(--app-font-mono);transform:translateX(-50%)}
+.world-fallback-tree{position:absolute;z-index:2;width:clamp(30px,5.5%,70px);height:clamp(48px,10%,112px);background:linear-gradient(100deg,#174f43 0 34%,#2f795b 50%,#174f43 75%);clip-path:polygon(50% 0,77% 32%,65% 32%,94% 62%,73% 62%,100% 100%,0 100%,27% 62%,6% 62%,35% 32%,23% 32%);filter:drop-shadow(2px 3px #31594d88);transform:translate(-50%,-50%)}
+.world-fallback-tree:before{position:absolute;inset:0;content:"";background:linear-gradient(105deg,transparent 0 30%,#f0f4e9 31% 38%,transparent 39% 56%,#f0f4e9 57% 64%,transparent 65%)}
+.world-fallback-bush{position:absolute;z-index:3;width:clamp(22px,4%,48px);height:clamp(15px,3%,28px);border:2px solid #f4f4e9;border-bottom:0;border-radius:60% 60% 35% 35%;background:linear-gradient(145deg,#448763,#215b48 70%);box-shadow:0 4px 0 #658f7a;transform:translate(-50%,-50%)}
+.world-fallback-bush.is-rustling{animation:fallback-rustle .45s ease-in-out infinite alternate}
+.world-fallback-player,.world-fallback-girl{position:absolute;z-index:5;width:clamp(27px,4.2%,52px);height:clamp(37px,6.2%,72px);background-size:200% 200%;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 3px #294c4977);transition:left .13s linear,top .13s linear}
+.world-fallback-player.is-walking{animation:fallback-step .18s ease-in-out infinite alternate}
+.world-fallback-girl{z-index:4;transform:translate(-50%,-50%)}
+@keyframes fallback-step{to{margin-top:-3px}}
+@keyframes fallback-rustle{to{translate:2px 0}}
+@media(prefers-reduced-motion:reduce){.world-fallback-player.is-walking,.world-fallback-bush.is-rustling{animation:none}}

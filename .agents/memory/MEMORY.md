@@ -1,1 +1,1 @@
-- [Christmas Quest character roles](christmas-quest-character-roles.md) — the boy is always playable; the girl delivers the final Christmas message after all gifts are collected.
+- [Christmas Quest character roles](christmas-quest-character-roles.md) — Inoshca gives Samurott at the start; keep the Pokémon adventure 3D except when WebGL fails.

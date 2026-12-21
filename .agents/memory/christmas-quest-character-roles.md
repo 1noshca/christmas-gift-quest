@@ -3,8 +3,10 @@ name: Christmas Quest character roles
 description: Persistent story and character-role requirements for the Christmas Quest game.
 ---
 
-The boy is always the playable character. Do not offer a choice between playing as the boy or girl. The girl is the special person he finds after collecting all four battle presents, and she delivers the personalized Christmas message. Quest keepsakes from Dewott and Snivy do not count toward those four presents.
+Shlawin is the playable character. Inoshca meets him at the beginning and gives him Samurott as his partner. Samurott battles wild Pokémon, lowers their HP, and throws Poké Balls to catch them. Show EXP and levels instead of caught-count progress. The game is about Pokémon, not presents or quests.
 
-**Why:** the user specified the character relationship and chose four total presents as the ending requirement.
+Keep the overworld 3D by default. Use the 2D map only as a recovery fallback when WebGL cannot initialize or is lost.
 
-**How to apply:** preserve these roles in the title/loading screen, gameplay, and ending flow; gate the girl's message until all four battle presents are collected, regardless of quest keepsakes.
+**Why:** the user explicitly wants the game to remain 3D, even when adding recovery for browsers that fail to create a WebGL context.
+
+**How to apply:** keep Shlawin playable, give Samurott at the start, use battle damage and capture actions, show earned EXP/levels, and preserve the 3D world as the normal render path.
