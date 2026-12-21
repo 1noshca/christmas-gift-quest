@@ -1,0 +1,1 @@
+- [Christmas Quest character roles](christmas-quest-character-roles.md) — the boy is always playable; the girl delivers the final Christmas message after all gifts are collected.

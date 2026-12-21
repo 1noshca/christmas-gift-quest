@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Christmas Quest"
+description = "A top-down Christmas RPG adventure with a walkable winter village, creature battles, collectible gifts, and a personalized ending. Includes a static GitHub Pages setup."
+version = "1.0.0"
+id = "artifacts/christmas-gift-quest"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23850
+
+[services.development]
+run = "pnpm --filter @workspace/christmas-gift-quest run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/christmas-gift-quest", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/christmas-gift-quest/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23850"
+BASE_PATH = "/"

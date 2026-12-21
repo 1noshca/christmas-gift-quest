@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "nyhQCMwqsQJ2hzTey66vg"
+uri = "file://generated-artifacts/christmas-quest-github-source.zip"
+type = "unspecified"
+title = "Updated Christmas Quest source"
+description = "Full GitHub-ready project source with the three-map game, supplied sprites and snow texture, trade quests, battles, and Pages workflow."
+logical_id = "e7bf8ac8-a32e-479b-9c86-fd373ef5f918"
+content_hash = "sha256:b15725eedee39b482b357591fbdbe81aa53037b36b4eebd6e769c3c26c1355bf"
+size = 409402
+mtime_ms = 1797630651002
+storage_uri = "gcs://replit-rams-assets-kira/rams/assets/repl:3f454ce3-b1c0-4584-b404-3a466b9f7846/e7bf8ac8-a32e-479b-9c86-fd373ef5f918/7490877f-ae51-4afd-a7b7-abfa64598643"
+storage_version_token = "1797630661408689"
+content_type = "application/octet-stream"
