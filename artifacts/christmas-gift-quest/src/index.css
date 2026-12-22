@@ -438,3 +438,62 @@ html,body,#root{width:100%;height:100%;overflow:hidden}
   .game-footer .touch-controls{grid-column:1;grid-row:2;display:grid}
   .game-footer .interact-button{position:static;right:auto;bottom:auto;grid-column:2;grid-row:2;justify-self:end;margin:0}
 }
+
+/* ===== Christmas Version title screen ===== */
+.title-screen{position:fixed;z-index:40;inset:0;overflow:hidden;background:#02050c;color:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;font-family:var(--app-font-sans);animation:ts-fade-in .9s ease-out}
+@keyframes ts-fade-in{from{opacity:0}to{opacity:1}}
+.ts-sky{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 105%,#10284a 0%,#07111f 45%,#02050c 80%);transition:background 1.6s}
+.stage-3 .ts-sky,.stage-4 .ts-sky,.stage-5 .ts-sky{background:radial-gradient(120% 85% at 50% 105%,#17406a 0%,#0a1c33 45%,#030812 82%)}
+.ts-aurora{position:absolute;inset:0;opacity:0;transition:opacity 2s;background:radial-gradient(40% 30% at 30% 30%,#c4313a44,transparent 70%),radial-gradient(40% 30% at 72% 36%,#1f9e5f44,transparent 70%);mix-blend-mode:screen}
+.stage-3 .ts-aurora,.stage-4 .ts-aurora,.stage-5 .ts-aurora{opacity:1;animation:ts-aurora 7s ease-in-out infinite alternate}
+@keyframes ts-aurora{to{transform:translateX(3%) scale(1.06);opacity:.7}}
+.ts-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.ts-logo-wrap{position:absolute;left:50%;top:15%;width:min(94vw,820px);transform:translateX(-50%);text-align:center;pointer-events:none}
+.ts-pokemon{position:relative;display:inline-block;font:900 clamp(56px,19vw,170px)/1 'Arial Black','Impact','Helvetica Neue',sans-serif;letter-spacing:-.045em;opacity:0;transform:scale(.82);transition:none}
+.stage-1 .ts-pokemon,.stage-2 .ts-pokemon,.stage-3 .ts-pokemon,.stage-4 .ts-pokemon,.stage-5 .ts-pokemon{animation:ts-logo-in 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ts-logo-in{0%{opacity:0;transform:scale(.8);filter:blur(10px) brightness(2)}55%{opacity:1;filter:blur(0) brightness(1.5)}100%{opacity:1;transform:scale(1);filter:none}}
+.ts-pokemon-back,.ts-pokemon-front{display:block;white-space:nowrap}
+.ts-pokemon-back{color:#2a3a98;-webkit-text-stroke:.2em #2a3a98;text-shadow:0 .06em 0 #141f5c,0 .1em .22em #000a;paint-order:stroke fill}
+.ts-pokemon-front{position:absolute;inset:0;background:linear-gradient(180deg,#fff08a 0%,#ffcb05 38%,#f0a800 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.055em #3b4cca;paint-order:stroke fill;filter:drop-shadow(0 0 .02em #fff8)}
+.ts-pokemon-front{-webkit-text-fill-color:transparent}
+.ts-shine{position:absolute;top:-10%;bottom:-10%;left:-30%;width:22%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-18deg);opacity:0;mix-blend-mode:overlay}
+.stage-4 .ts-shine,.stage-5 .ts-shine{animation:ts-shine 1.8s ease-out .15s 1 forwards}
+@keyframes ts-shine{0%{left:-30%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:125%;opacity:0}}
+
+.ts-version{position:relative;margin-top:clamp(2px,1.2vw,12px);display:flex;flex-direction:column;align-items:center}
+.ts-version-clip{position:relative;display:inline-block;clip-path:inset(-20% 140% -20% 0);transition:none}
+.stage-2 .ts-version-clip,.stage-3 .ts-version-clip,.stage-4 .ts-version-clip,.stage-5 .ts-version-clip{animation:ts-reveal 1.5s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes ts-reveal{from{clip-path:inset(-20% 140% -20% 0)}to{clip-path:inset(-20% -40% -20% 0)}}
+.ts-christmas{display:block;font:900 clamp(34px,13vw,120px)/1 'Arial Black','Impact',sans-serif;letter-spacing:.015em;padding:0 .12em;background:linear-gradient(180deg,#fff 0%,#dfe8ee 35%,#8a98a4 52%,#e9eff3 70%,#aebac4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.025em #111c26;paint-order:stroke fill;filter:drop-shadow(0 .035em 0 #070d14) drop-shadow(0 0 .16em #9fd4ff66)}
+.ts-swoosh{position:absolute;left:96%;top:14%;bottom:8%;width:30%;background:linear-gradient(110deg,transparent 0%,#e63a3d 35%,#ff7a5a 55%,#1fa763 75%,#6fe0a0 100%);clip-path:polygon(40% 0,100% 0,100% 55%,70% 100%,0 100%,28% 50%);opacity:.9;mix-blend-mode:screen;filter:blur(.4px)}
+.ts-versiontext{margin-top:clamp(0px,.6vw,6px);font:italic 800 clamp(13px,4vw,36px)/1 'Arial Black','Impact',sans-serif;letter-spacing:.3em;padding-left:.3em;color:#cfd9e1;opacity:0;-webkit-text-stroke:.03em #0c141c;paint-order:stroke fill;text-shadow:0 2px 0 #05090e}
+.stage-2 .ts-versiontext,.stage-3 .ts-versiontext,.stage-4 .ts-versiontext,.stage-5 .ts-versiontext{animation:ts-fade-up 1s ease-out .9s forwards}
+@keyframes ts-fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.ts-sparkles{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.stage-3 .ts-sparkles,.stage-4 .ts-sparkles,.stage-5 .ts-sparkles{opacity:1}
+.ts-sparkles b{position:absolute;display:block;background:radial-gradient(circle,#fff 0 12%,#bfe6ff66 32%,transparent 62%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ts-twinkle 2s ease-in-out infinite;opacity:0;filter:drop-shadow(0 0 4px #fff)}
+.ts-sparkles b.warm{background:radial-gradient(circle,#fffbe0 0 12%,#ffd45a77 32%,transparent 62%)}
+@keyframes ts-twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.ts-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 40% at 50% 34%,#fff 0%,#bfe6ff66 45%,transparent 75%)}
+.stage-3 .ts-flash{animation:ts-flash 1s ease-out forwards}
+@keyframes ts-flash{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+
+.ts-ground{position:absolute;left:-12%;right:-12%;bottom:-6%;height:30%;pointer-events:none;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,#f7fcff 0%,#dcecf6 45%,#b9d3e6 100%);box-shadow:0 -10px 40px #9fd4ff55;opacity:0;transform:translateY(40px);transition:opacity 1.4s,transform 1.4s}
+.stage-4 .ts-ground,.stage-5 .ts-ground{opacity:1;transform:none}
+.ts-trainer{position:absolute;left:50%;bottom:calc(100% - 26px);width:clamp(62px,13vw,104px);aspect-ratio:1/1.24;margin-left:calc(clamp(62px,13vw,104px)/-2);background-image:var(--boy-art);background-size:200% 200%;background-position:100% 100%;image-rendering:pixelated;filter:drop-shadow(0 0 10px #ffffff44);opacity:0;transform:translateY(40px)}
+.stage-4 .ts-trainer,.stage-5 .ts-trainer{animation:ts-trainer-in 1.4s steps(14,end) forwards}
+@keyframes ts-trainer-in{0%{opacity:0;transform:translateY(60px);background-position:0 100%}50%{opacity:1;background-position:0 100%}51%{background-position:100% 100%}100%{opacity:1;transform:translateY(0);background-position:100% 100%}}
+.stage-5 .ts-trainer{animation:ts-trainer-in 1.4s steps(14,end) forwards,ts-bob 2.4s ease-in-out 1.5s infinite}
+.ts-trainer-shadow{position:absolute;left:50%;bottom:calc(100% - 32px);width:clamp(50px,10vw,80px);height:12px;margin-left:calc(clamp(50px,10vw,80px)/-2);border-radius:50%;background:#5f7f9a66;filter:blur(2px)}
+@keyframes ts-bob{50%{transform:translateY(-3px)}}
+
+.ts-prompt{position:absolute;left:0;right:0;bottom:3.5%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .8s}
+.ts-prompt.show{opacity:1}
+.ts-start{font:700 clamp(14px,3.4vw,22px) var(--app-font-sans);letter-spacing:.22em;color:#0e2740;text-shadow:0 1px 0 #fff;animation:ts-blink 1.3s steps(2,jump-none) infinite}
+.ts-prompt small{font:10px var(--app-font-mono);letter-spacing:.16em;color:#4c6a85}
+@keyframes ts-blink{50%{opacity:.25}}
+.ts-skip{position:absolute;right:14px;bottom:12px;font:9px var(--app-font-mono);letter-spacing:.16em;color:#ffffff66}
+@media(prefers-reduced-motion:reduce){.ts-aurora,.ts-trainer,.ts-sparkles b{animation:none!important}}
+@media(max-width:600px){.ts-logo-wrap{width:92vw}.ts-pokemon{font-size:17vw}.ts-christmas{font-size:11vw}.ts-swoosh{width:20%}}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { MAPS, POKEMON, SEARCH_SPOTS, type PokemonId, type WorldMap } from './game-data';
 import { GameWorld } from './components/game-world';
+import { TitleScreen } from './components/title-screen';
 
 type SaveData = {
   map: WorldMap;
@@ -388,14 +389,7 @@ function App() {
       </section>
       <footer className="save-note"><span>PROGRESS RESETS WHEN YOU REFRESH</span></footer>
       {toast && <div className="toast-message" role="status">{toast}</div>}
-      {modal === 'welcome' && <div className="overlay"><section className="dialog welcome-dialog" style={{ '--boy-art': `url("${boyArt}")` } as CSSProperties} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-        <div className="welcome-art" style={{ backgroundImage: `url("${groundArt}")` }} aria-hidden="true"><span className="welcome-hero" /></div>
-        <div className="dialog-kicker">SNOWBERRY VILLAGE · CHRISTMAS EVE</div>
-        <h1 id="welcome-title">Christmas Adventure</h1>
-        <p className="dialog-copy">Meet Inoshca, receive your Pokémon partner, and explore the snowy routes together.</p>
-        <div className="welcome-controls"><span><b>W A S D</b> or arrows to walk</span><span><b>ENTER</b> to interact</span></div>
-        <button className="primary-btn" onClick={startAdventure}>Meet Inoshca <span>→</span></button>
-      </section></div>}
+      {modal === 'welcome' && <TitleScreen boyArt={boyArt} onStart={startAdventure} />}
       {modal === 'dialogue' && <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setModal(null)}><section className="dialog dialogue-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogue-title">
         <div className="dialog-heading"><div><div className="dialog-kicker">A SNOWY HELLO</div><h2 id="dialogue-title">{dialogue.title}</h2></div><button className="dialog-close" onClick={() => setModal(null)} aria-label="Close conversation">×</button></div>
         <p className="dialog-copy">{dialogue.body}</p><div className="dialog-actions"><button className="primary-btn" onClick={() => setModal(null)}>Back to exploring</button></div>
