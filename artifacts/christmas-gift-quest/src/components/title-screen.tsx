@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Props = { boyArt: string; onStart: () => void };
+const logoArt = `${import.meta.env.BASE_URL}game-art/christmas-logo.webp`;
 
 // Timeline (ms) — mirrors the Black 2 / White 2 intro:
 // 1 dark snowy screen -> 2 logo -> 3 CHRISTMAS VERSION -> 4 sparkles -> 5 trainer -> 6 hold
@@ -86,19 +87,12 @@ export function TitleScreen({ boyArt, onStart }: Props) {
       <div className="ts-aurora" aria-hidden="true" />
       <SnowCanvas intensity={stage >= 3 ? 1 : stage >= 1 ? 0.5 : 0.25} />
 
-      <div className="ts-logo-wrap">
+      <div className="ts-logo-wrap" style={{ '--logo-art': `url("${logoArt}")` } as CSSProperties}>
         <h1 id="welcome-title" className="sr-only">Pokémon Christmas Version</h1>
-        <div className="ts-pokemon" aria-hidden="true">
-          <span className="ts-pokemon-back">Pokémon</span>
-          <span className="ts-pokemon-front">Pokémon</span>
-          <i className="ts-shine" />
-        </div>
-        <div className="ts-version" aria-hidden="true">
-          <div className="ts-version-clip">
-            <span className="ts-christmas">CHRISTMAS</span>
-            <i className="ts-swoosh" />
-          </div>
-          <span className="ts-versiontext">VERSION</span>
+        <div className="ts-logo" aria-hidden="true">
+          <img className="ts-logo-top" src={logoArt} alt="" draggable={false} />
+          <img className="ts-logo-bottom" src={logoArt} alt="" draggable={false} />
+          <div className="ts-shine-mask"><i className="ts-shine" /></div>
         </div>
       </div>
 
