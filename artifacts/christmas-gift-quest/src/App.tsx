@@ -24,7 +24,7 @@ type CatchStatus = 'ready' | 'caught' | 'fled';
 type Encounter = Omit<typeof POKEMON[number], 'image'> & { image: string };
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const boyArt = asset('game-art/boy-sprite-sheet.webp');
+const boyArt = asset('game-art/trainer-sprite-sheet.webp');
 const throwerArt = asset('game-art/trainer-capture-strip.webp');
 const captureBallFlightArt = asset('game-art/capture-ball-flight.webp');
 const captureBallSheetArt = asset('game-art/capture-ball-new-sheet.png');
