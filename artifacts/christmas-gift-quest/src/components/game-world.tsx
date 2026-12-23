@@ -183,15 +183,18 @@ function BigTree() {
   </group>;
 }
 
+// Rows in trainer-sprite-sheet.webp (top to bottom): front, back, left, right. 4 walk frames each.
+const TRAINER_ROW: Record<string, number> = { down: 0, up: 1, left: 2, right: 3 };
+
 function Player({ player }: { player: WorldProps['player'] }) {
-  const source = useLoader(THREE.TextureLoader, asset('game-art/boy-sprite-sheet.webp'));
+  const source = useLoader(THREE.TextureLoader, asset('game-art/trainer-sprite-sheet.webp'));
   const texture = useMemo(() => {
     const copy = source.clone();
     copy.magFilter = THREE.NearestFilter;
     copy.minFilter = THREE.NearestFilter;
     copy.colorSpace = THREE.SRGBColorSpace;
-    copy.repeat.set(0.5, 0.5);
-    copy.offset.set(player.facing === 'right' ? 0.5 : 0, player.facing === 'up' ? 0.5 : 0);
+    copy.repeat.set(0.25, 0.25);
+    copy.offset.set(0, (3 - (TRAINER_ROW[player.facing] ?? 0)) / 4);
     copy.needsUpdate = true;
     return copy;
   }, [source]);
@@ -214,9 +217,9 @@ function Player({ player }: { player: WorldProps['player'] }) {
       ref.current.position.set(visualPosition.current.x, 0.8 + bounce, visualPosition.current.z);
     }
     if (spriteRef.current) {
-      const frame = walking ? Math.floor(state.clock.elapsedTime * 8) % 2 : 0;
-      texture.offset.set(frame * 0.5, player.facing === 'up' ? 0.5 : 0);
-      spriteRef.current.scale.x = player.facing === 'left' ? -1.55 : 1.55;
+      const frame = walking ? Math.floor(state.clock.elapsedTime * 8) % 4 : 0;
+      const row = TRAINER_ROW[player.facing] ?? 0;
+      texture.offset.set(frame * 0.25, (3 - row) / 4);
     }
   });
   return <group ref={ref}>
@@ -224,7 +227,7 @@ function Player({ player }: { player: WorldProps['player'] }) {
       <circleGeometry args={[0.42, 12]} />
       <meshBasicMaterial color="#294c49" transparent opacity={0.2} />
     </mesh>
-    <sprite ref={spriteRef} scale={[1.55, 1.85, 1]}>
+    <sprite ref={spriteRef} scale={[1.7, 2, 1]}>
       <spriteMaterial map={texture} transparent alphaTest={0.08} depthWrite={false} />
     </sprite>
   </group>;
