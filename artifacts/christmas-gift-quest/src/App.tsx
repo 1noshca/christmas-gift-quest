@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { MAPS, POKEMON, SEARCH_SPOTS, type PokemonId, type WorldMap } from './game-data';
 import { GameWorld } from './components/game-world';
 import { TitleScreen } from './components/title-screen';
+import { FireworksEnding } from './components/fireworks-ending';
 
 type SaveData = {
   map: WorldMap;
@@ -454,15 +455,7 @@ function App() {
       {modal === 'reveal' && <div className="overlay"><section className="dialog reveal-dialog" style={{ '--girl-art': `url("${girlArt}")`, '--snow-art': `url("${groundArt}")` } as CSSProperties} role="dialog" aria-modal="true" aria-labelledby="reveal-title">
         <div className="dialog-kicker">CHRISTMAS SURPRISE</div><div className="reveal-art"><span className="reveal-girl" /></div><h2 id="reveal-title">For {defaultRecipient}</h2><p className="dialog-copy">You found and caught every Pokémon. Now, one last Christmas surprise.</p><div className="reveal-message">{endingMessage}</div><button className="primary-btn" onClick={() => { setSave((old) => ({ ...old, ended: true })); setModal('end'); }}>Continue</button>
       </section></div>}
-      {modal === 'end' && <div className="overlay"><section className="dialog ending-dialog" role="dialog" aria-modal="true" aria-labelledby="ending-title">
-        <div className="ending-star" aria-hidden="true">✦</div>
-        <div className="dialog-kicker">SNOWBERRY VILLAGE · STORY COMPLETE</div>
-        <h1 id="ending-title">THE END</h1>
-        <p className="dialog-copy">Merry Christmas, {specialPerson}. Thank you for playing.</p>
-        <div className="ending-loading" aria-hidden="true"><span /></div>
-        <div className="ending-caption">THANK YOU FOR PLAYING</div>
-        <button className="primary-btn" onClick={playAgain}>Play Again <span aria-hidden="true">↻</span></button>
-      </section></div>}
+      {modal === 'end' && <FireworksEnding onPlayAgain={playAgain} />}
     </main>
   );
 }

@@ -489,3 +489,22 @@ html,body,#root{width:100%;height:100%;overflow:hidden}
 .ts-skip{position:absolute;right:14px;bottom:12px;font:9px var(--app-font-mono);letter-spacing:.16em;color:#ffffff66}
 @media(prefers-reduced-motion:reduce){.ts-aurora,.ts-trainer,.ts-sparkles b{animation:none!important}}
 @media(max-width:600px){.ts-logo-wrap{width:94vw;top:11%}}
+
+/* ===== Fireworks ending ===== */
+.fw-ending{position:fixed;z-index:50;inset:0;overflow:hidden;background:#040838;color:#fff;font-family:var(--app-font-sans);animation:ts-fade-in 1.2s ease-out}
+.fw-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0b1170 0%,#10198a 38%,#0a1254 75%,#050a2c 100%)}
+.fw-stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;pointer-events:none;animation:fw-twinkle 3.4s ease-in-out infinite alternate}
+@keyframes fw-twinkle{from{opacity:.55}to{opacity:1}}
+.fw-canvas{position:absolute;inset:0;width:100%;height:100%}
+.fw-village{position:absolute;left:0;right:0;bottom:0;width:100%;height:18%;pointer-events:none}
+.fw-message{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px);padding:0 20px;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease-out}
+.fw-message::before{content:"";position:absolute;inset:-16% -8%;z-index:-1;background:radial-gradient(closest-side,#04072acc,#04072a66 60%,transparent);}
+.fw-stage-2 .fw-message,.fw-stage-3 .fw-message{opacity:1}
+.fw-title{margin:0;font:700 clamp(30px,8.4vw,86px)/1.05 var(--app-font-sans);letter-spacing:.08em;color:#fff6d6;text-shadow:0 0 18px #ffd45acc,0 4px 0 #8a1f2c,0 0 40px #ff5b4d88}
+.fw-name{font:700 clamp(26px,6.6vw,64px)/1 var(--app-font-sans);letter-spacing:.14em;color:#9af0b5;text-shadow:0 0 14px #35e08a99,0 3px 0 #0b4a2c}
+.fw-sub{margin:4px 0 0;font:500 clamp(14px,2.7vw,24px)/1.4 var(--app-font-sans);letter-spacing:.06em;color:#dbe6ff;text-shadow:0 2px 0 #060b36}
+.fw-btn{pointer-events:auto;margin-top:clamp(8px,2vh,22px);cursor:pointer;border:0;border-radius:10px;padding:13px 26px;font:700 clamp(13px,2.4vw,17px) var(--app-font-sans);letter-spacing:.14em;color:#fff;background:#a94743;box-shadow:0 4px 0 #6d2a2b,0 0 24px #ff5b4d55;opacity:0;transform:translateY(8px);transition:opacity 1s,transform 1s}
+.fw-btn:hover{background:#bd534e}
+.fw-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6d2a2b}
+.fw-stage-3 .fw-btn{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fw-stars{animation:none}}
