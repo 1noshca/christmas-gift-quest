@@ -508,3 +508,56 @@ html,body,#root{width:100%;height:100%;overflow:hidden}
 .fw-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6d2a2b}
 .fw-stage-3 .fw-btn{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.fw-stars{animation:none}}
+
+/* =====================================================================
+   Pokémon-style text boxes (dark green panel, pale lines, white text with
+   a blue outline) + grey buttons.  Appended last so it wins over older rules.
+   ===================================================================== */
+:root{
+  --pk-line:#9dbdb3; --pk-line-dim:#5f8a7c; --pk-ink:#ffffff; --pk-blue:#2c52d6;
+  --pk-panel:repeating-linear-gradient(0deg,#00000026 0 1px,transparent 1px 3px),linear-gradient(180deg,#245a39f0 0%,#12361fee 55%,#0b2415f2 100%);
+  --pk-outline:1px 0 var(--pk-blue),-1px 0 var(--pk-blue),0 1px var(--pk-blue),0 -1px var(--pk-blue),1px 1px var(--pk-blue),-1px -1px var(--pk-blue),1px -1px var(--pk-blue),-1px 1px var(--pk-blue),0 0 8px #5b86ff88;
+}
+.dialog,.starter-world-dialog,.game-footer,.catch-dialog,.battle-log,.toast-message,.map-toast{
+  background:var(--pk-panel);color:var(--pk-ink);border:3px solid var(--pk-line);border-radius:8px;
+  box-shadow:inset 0 0 0 2px #0a1d12,inset 0 0 0 4px #7fa89a55,0 6px 0 #04100aaa,0 18px 50px #00000066;
+}
+.dialog h2,.dialog .dialog-copy,.dialog-kicker,.starter-world-dialog h2,.starter-world-dialog .dialog-copy,.reveal-message,
+.game-footer .objective strong,.game-footer .objective small,.game-footer .control-hint,.battle-log,.toast-message,.map-toast,
+.interact-button,.world-banner{color:var(--pk-ink);text-shadow:var(--pk-outline)}
+.dialog-kicker,.starter-world-dialog .starter-label,.game-footer .objective small{color:#c9e6ff}
+.dialog .dialog-copy,.starter-world-dialog .dialog-copy,.reward-dialog p,.reveal-dialog .dialog-copy{color:#fff}
+.dialog-close,.catch-dialog .dialog-close{border:2px solid var(--pk-line);background:#0b2415aa;color:#fff;text-shadow:var(--pk-outline)}
+.dialog-close:hover,.catch-dialog .dialog-close:hover{background:#2d6a45}
+.reveal-message{border:2px solid var(--pk-line-dim);background:#0a1f1399;border-radius:6px}
+.field-input{border:2px solid var(--pk-line);background:#0a1f13;color:#fff}
+.share-box{border:2px solid var(--pk-line-dim);background:#0a1f1399}.share-box p{color:#e8f4ee}
+.catch-dialog{background:var(--pk-panel);border-radius:10px}
+.battle-log{border-left:0;border-right:0;border-radius:0;box-shadow:inset 0 0 0 2px #0a1d12,inset 0 0 0 4px #7fa89a55}
+.toast-message,.map-toast{border-radius:6px;font-family:var(--app-font-mono)}
+.interact-button{border:2px solid var(--pk-line);border-radius:6px;background:#14391fe6}
+.interact-button:hover{background:#2d6a45}
+.world-banner{background:linear-gradient(180deg,#1f4d31,#102f1c);border-bottom:2px solid var(--pk-line)}
+.game-footer .objective-icon{background:#0a1f13;color:#c9e6ff;border:1px solid var(--pk-line-dim)}
+.game-footer .key-cluster i,.game-footer .keycap,.keycap{border:2px solid var(--pk-line);background:#0a1f13;color:#fff;text-shadow:none}
+.touch-controls button{border:2px solid var(--pk-line);background:#14391fe6;color:#fff}
+.touch-controls button:active{background:#2d6a45}
+.starter-world-dialog .starter-scene{background:radial-gradient(ellipse at 50% 55%,#b6e6c855,transparent 72%)}
+
+/* greyish buttons */
+.primary-btn,.fw-btn,.starter-world-dialog .primary-btn,.starter-dialog .primary-btn{
+  border:2px solid #4d5558;background:linear-gradient(180deg,#9aa3a6 0%,#7b8589 100%);color:#fff;
+  text-shadow:0 1px 0 #3a4144,1px 0 #3a4144,-1px 0 #3a4144,0 -1px #3a4144;box-shadow:0 4px 0 #454d50,inset 0 1px 0 #ffffff55}
+.primary-btn:hover:not(:disabled),.fw-btn:hover{background:linear-gradient(180deg,#aab3b6 0%,#8a9498 100%);box-shadow:0 5px 0 #454d50,inset 0 1px 0 #ffffff66}
+.primary-btn:active:not(:disabled),.fw-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #454d50,inset 0 1px 0 #ffffff33}
+.primary-btn:disabled{background:#6a7275;color:#cfd5d7;box-shadow:0 3px 0 #3c4245}
+.secondary-btn,.catch-dialog .secondary-btn{border:2px solid var(--pk-line);background:#0b2415aa;color:#fff;text-shadow:var(--pk-outline)}
+.secondary-btn:hover:not(:disabled),.catch-dialog .secondary-btn:hover:not(:disabled){background:#2d6a45}
+.text-button{color:#c9e6ff}
+
+/* battle text box + footer action button in the same style */
+.catch-scene .battle-log{border:0;border-top:3px solid var(--pk-line);border-bottom:3px solid var(--pk-line);border-radius:0;
+  background:repeating-linear-gradient(0deg,#00000026 0 1px,transparent 1px 3px),linear-gradient(180deg,#1f5a34f2,#0d2b19f5);
+  box-shadow:inset 0 2px 0 #0a1d12,inset 0 -2px 0 #0a1d12;color:#fff;text-shadow:var(--pk-outline);image-rendering:auto}
+.game-footer .interact-button{border:2px solid var(--pk-line);background:#14391fe6;color:#fff;text-shadow:var(--pk-outline)}
+.game-footer .interact-button:hover{background:#2d6a45}
